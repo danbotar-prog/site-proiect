@@ -2,7 +2,7 @@
 
 ## Context
 
-Acesta este proiectul unui site de imprimare 3D. Numele afișat, publicul, oferta, structura și stilul vizual se stabilesc împreună cu proprietarul.
+Acesta este magazinul cu produse fizice imprimate 3D din catalog. Lucrările după fișierele clienților aparțin unui proiect separat. Numele afișat, publicul, oferta, structura și stilul vizual se stabilesc împreună cu proprietarul.
 
 ## Modificări
 

@@ -1,16 +1,94 @@
 {
   "categories": [
-    {"id": "decor", "name": "Casă și decor"},
-    {"id": "organizare", "name": "Organizare"},
-    {"id": "birou", "name": "Birou"},
-    {"id": "plante", "name": "Plante"}
+    {
+      "id": "decor",
+      "name": "Casă și decor"
+    },
+    {
+      "id": "organizare",
+      "name": "Organizare"
+    },
+    {
+      "id": "birou",
+      "name": "Birou"
+    },
+    {
+      "id": "plante",
+      "name": "Plante"
+    }
   ],
   "products": [
-    {"id":"vaza-spirala","name":"Vază Spirală","category":"decor","material":"PLA","color":"Teracotă","image":"vaza.webp","alt":"Vază teracotă cu nervuri răsucite și gât îngust","description":"O siluetă înaltă, cu nervuri care se răsucesc de la bază până la gura vazei. O piesă de accent pentru o etajeră sau un colț de lectură.","status":"demo"},
-    {"id":"tava-petala","name":"Tăviță Petală","category":"organizare","material":"PLA","color":"Verde salvie","image":"tava.webp","alt":"Tăviță joasă verde salvie cu margine ondulată","description":"O tăviță cu margine ondulată pentru chei, inele și obiecte mici. Forma joasă lasă conținutul la vedere.","status":"demo"},
-    {"id":"suport-unghi","name":"Suport Unghi","category":"birou","material":"PETG","color":"Albastru cobalt","image":"suport.webp","alt":"Suport de telefon albastru cu spătar înclinat","description":"Un suport de telefon cu profil geometric și o bază compactă. Marginea frontală ține telefonul la îndemână pe birou.","status":"demo"},
-    {"id":"ghiveci-pliu","name":"Ghiveci Pliu","category":"plante","material":"PETG","color":"Fildeș","image":"ghiveci.webp","alt":"Ghiveci fildeș cu pereți pliați geometric","description":"Pliurile verticale creează un joc de lumini și umbre. Un vas decorativ pentru un ghiveci de interior.","status":"demo"},
-    {"id":"suport-canelura","name":"Suport Canelură","category":"birou","material":"PLA","color":"Verde petrol","image":"creioane.webp","alt":"Suport cilindric verde petrol pentru creioane","description":"Un recipient de birou cu nervuri verticale, pentru creioane, pixuri și pensule.","status":"demo"},
-    {"id":"bol-val","name":"Bol Val","category":"decor","material":"PLA","color":"Coral","image":"bol.webp","alt":"Bol decorativ coral cu nervuri spiralate","description":"Bol decorativ cu deschidere largă și contur ondulat, potrivit pentru obiectele mici de pe o consolă.","status":"demo"}
+    {
+      "id": "vaza-spirala",
+      "name": "Vază Spirală",
+      "category": "decor",
+      "material": "PLA",
+      "color": "Teracotă",
+      "image": "vaza.webp",
+      "alt": "Vază teracotă cu nervuri răsucite și gât îngust",
+      "description": "O siluetă înaltă, cu nervuri care se răsucesc de la bază până la gura vazei. O piesă de accent pentru o etajeră sau un colț de lectură.",
+      "status": "demo",
+      "price": 7900
+    },
+    {
+      "id": "tava-petala",
+      "name": "Tăviță Petală",
+      "category": "organizare",
+      "material": "PLA",
+      "color": "Verde salvie",
+      "image": "tava.webp",
+      "alt": "Tăviță joasă verde salvie cu margine ondulată",
+      "description": "O tăviță cu margine ondulată pentru chei, inele și obiecte mici. Forma joasă lasă conținutul la vedere.",
+      "status": "demo",
+      "price": 4500
+    },
+    {
+      "id": "suport-unghi",
+      "name": "Suport Unghi",
+      "category": "birou",
+      "material": "PETG",
+      "color": "Albastru cobalt",
+      "image": "suport.webp",
+      "alt": "Suport de telefon albastru cu spătar înclinat",
+      "description": "Un suport de telefon cu profil geometric și o bază compactă. Marginea frontală ține telefonul la îndemână pe birou.",
+      "status": "demo",
+      "price": 3900
+    },
+    {
+      "id": "ghiveci-pliu",
+      "name": "Ghiveci Pliu",
+      "category": "plante",
+      "material": "PETG",
+      "color": "Fildeș",
+      "image": "ghiveci.webp",
+      "alt": "Ghiveci fildeș cu pereți pliați geometric",
+      "description": "Pliurile verticale creează un joc de lumini și umbre. Un vas decorativ pentru un ghiveci de interior.",
+      "status": "demo",
+      "price": 6500
+    },
+    {
+      "id": "suport-canelura",
+      "name": "Suport Canelură",
+      "category": "birou",
+      "material": "PLA",
+      "color": "Verde petrol",
+      "image": "creioane.webp",
+      "alt": "Suport cilindric verde petrol pentru creioane",
+      "description": "Un recipient de birou cu nervuri verticale, pentru creioane, pixuri și pensule.",
+      "status": "demo",
+      "price": 4900
+    },
+    {
+      "id": "bol-val",
+      "name": "Bol Val",
+      "category": "decor",
+      "material": "PLA",
+      "color": "Coral",
+      "image": "bol.webp",
+      "alt": "Bol decorativ coral cu nervuri spiralate",
+      "description": "Bol decorativ cu deschidere largă și contur ondulat, potrivit pentru obiectele mici de pe o consolă.",
+      "status": "demo",
+      "price": 5400
+    }
   ]
 }

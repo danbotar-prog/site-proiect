@@ -21,3 +21,7 @@ Deschide versiunea curentă a repository-ului și citește instrucțiunile înai
 - Păstrează în proiectul Google Drive `PROIECT-SITE-GOOGLE-DRIVE` fotografiile originale, modelele 3D, sigla, textele și documentele de lucru. Verifică accesul înainte de a adăuga materiale.
 - Păstrează în GitHub codul site-ului, instrucțiunile, pașii de testare și publicare și istoricul modificărilor. Notează în documentație deciziile importante și motivul lor.
 - La reluare, folosește fișierele din versiunea curentă și consultă istoricul sau materialele din Drive când sunt relevante pentru cerere.
+
+## Specificațiile magazinului
+
+Citește [PROIECT.md](PROIECT.md) pentru cerințele de design, catalog, administrare, comenzi, plăți, securitate și calculul prețurilor. Actualizează specificațiile când proprietarul aprobă o decizie sau schimbă o cerință.

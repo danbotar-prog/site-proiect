@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Magazin de obiecte imprimate 3D pentru casă, birou și organizare.">
+  <meta name="theme-color" content="#101110">
+  <title>Magazin 3D · Obiecte imprimate 3D</title>
+  <link rel="stylesheet" href="/stil.css">
+  <script src="/magazin.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">Sari la catalog</a>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="Magazin 3D, acasă"><span class="brand-mark" aria-hidden="true">◈</span> MAGAZIN<span class="accent">3D</span></a>
+      <nav aria-label="Navigare principală"><a href="#catalog">Catalog</a><a href="#categorii">Categorii</a></nav>
+      <div class="tools">
+        <button id="account" type="button"><span class="symbol" aria-hidden="true">♙</span> Cont</button>
+        <button id="basket" type="button"><span class="symbol" aria-hidden="true">▤</span> Coș <span id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="headline">
+      <div class="hero-image"><img src="/media/sculptura.webp" width="1600" height="900" alt="Randare a unei vaze cu nervuri elicoidale, iluminată verde-lime" fetchpriority="high"></div>
+      <div class="hero-copy"><p class="eyebrow">Colecția de obiecte imprimate 3D</p><h1 id="headline">Forme noi.<br><span class="accent">Pentru zi<br>de zi.</span></h1><p class="lead">Obiecte pentru casă, birou și organizare, realizate strat cu strat.</p><a class="action" href="#catalog">Cumpără din catalog</a></div>
+      <div class="hero-note">PLA <span></span> PETG</div>
+    </section>
+    <section class="wrap collection" id="catalog" aria-labelledby="collection-title">
+      <div class="catalog-head"><h2 id="collection-title">Alege din catalog</h2><label class="search" for="query"><span class="symbol" aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Caută un produs" aria-label="Caută un produs"></label></div>
+      <div class="catalog-tools"><div id="categorii" class="categories" aria-label="Categorii" role="group"></div><label class="sort"><span class="sr">Sortează</span><select id="sort"><option value="">Ordinea colecției</option><option value="price-asc">Preț crescător</option><option value="price-desc">Preț descrescător</option></select></label></div>
+      <p id="results" role="status" class="meta"></p>
+      <div id="products" class="products"></div>
+      <button id="more" class="outline more" type="button" hidden>Vezi mai multe produse</button>
+      <noscript>Activează JavaScript pentru a vedea catalogul și coșul.</noscript>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/">MAGAZIN<span class="accent">3D</span></a><p id="modeLabel"></p></footer>
+  <dialog id="panel" aria-labelledby="panelTitle"><div class="dialog-top"><h2 id="panelTitle"></h2><button type="button" class="outline close" aria-label="Închide">×</button></div><div id="panelBody"></div></dialog>
+</body>
+</html>

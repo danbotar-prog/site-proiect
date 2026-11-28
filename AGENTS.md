@@ -7,7 +7,7 @@ Acesta este magazinul cu produse fizice imprimate 3D din catalog. Lucrările dup
 ## Modificări
 
 - Citește acest fișier și README.md, apoi verifică versiunea curentă a codului înainte de editare.
-- Limitează modificările la cererea proprietarului. Păstrează aspectul vizual și navigarea existente. Discută schimbările mai ample de design sau structură înainte de implementare.
+- Limitează modificările la cererea proprietarului. Păstrează noua direcție vizuală de magazin, cu fundal grafit și accente lime, și verifică fluxul de cumpărare după modificări. Discută schimbările mai ample de design sau structură înainte de implementare.
 - Folosește informațiile comerciale aprobate. Cere datele lipsă dacă sunt necesare pentru publicare.
 - Verifică paginile afectate pe mobil și desktop, precum și linkurile și formularele implicate.
 - Actualizează acest fișier când se schimbă regulile proiectului. Actualizează README.md când se schimbă pornirea, testarea sau publicarea site-ului. Salvează documentația împreună cu modificările relevante.
@@ -25,3 +25,7 @@ Deschide versiunea curentă a repository-ului și citește instrucțiunile înai
 ## Specificațiile magazinului
 
 Citește [PROIECT.md](PROIECT.md) pentru cerințele de design, catalog, administrare, comenzi, plăți, securitate și calculul prețurilor. Actualizează specificațiile când proprietarul aprobă o decizie sau schimbă o cerință.
+
+## Magazinul actual
+
+Folosește catalog/produse.json pentru produse și categorii, store/ pentru interfață și worker/ pentru server. Verifică în README modul de test și condițiile de activare a plăților. Păstrează comenzile istorice și aplică schimbările de schemă prin migrații noi.

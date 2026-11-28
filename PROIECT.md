@@ -2,15 +2,13 @@
 
 ## Scop și stare
 
-Magazin pentru obiecte fizice produse la comandă pe Bambu Lab P1S, cu PLA și PETG la lansare. Pe 28 noiembrie 2026 proprietarul a ales un magazin axat pe produse fizice din catalog. Proiectarea sau imprimarea după fișierele clienților va avea un proiect propriu. Prima pagină este o machetă funcțională cu produse demonstrative. Numele firmei, sigla, harta site-ului și tarifele se decid după evaluarea machetei.
+Magazin pentru obiecte fizice produse la comandă pe Bambu Lab P1S, cu PLA și PETG la lansare. Pe 28 noiembrie 2026 proprietarul a ales un magazin axat pe produse fizice din catalog. Proiectarea sau imprimarea după fișierele clienților va avea un proiect propriu. Pe 28 noiembrie 2026 proprietarul a cerut refacerea după referința Printorium, ca magazin comercial. Versiunea actuală este o previzualizare privată cu comenzi de probă, cont, coș, prețuri demonstrative și produse de exemplu. Numele „Magazin 3D” este provizoriu.
 
 ## Design și navigare
 
-- Prima pagină are o colecție cu categorii, filtre, căutare, favorite locale și fișe de produs. Numele de lucru este „Catalog 3D”.
-- Propunerea vizuală folosește antracit, teracotă și un fundal deschis pentru catalog. Referințele proprietarului sunt [selecția Pinterest](https://ro.pinterest.com/pin/1002332460838244600/) și [PRINTO X1 pe Dribbble](https://dribbble.com/shots/27832352-PRINTO-X1-3D-Printer-Product-Landing-Page-UI-Design).
-- Categoriile demonstrative sunt Casă și decor, Organizare, Birou și Plante. Sunt definite în fișierul de catalog.
-- Produsele pot fi prezentate cu imagini sau randări autorizate înainte de prima imprimare. Marchează randările drept imagini de prezentare. Păstrează sursa modelului, permisiunea pentru vânzarea obiectului și drepturile asupra fotografiei inclusiv pentru editare. Pentru materiale de pe MakerWorld verifică termenii modelului și ai imaginilor individual.
-- Folosește fotografii și randări optimizate pe frontend. Modelele de producție și originalele rămân în Drive cu acces controlat.
+- Inspirație vizuală: [Printorium](https://dribbble.com/shots/26082081-Printorium-Free-UI-Concept-for-a-3D-Printing-Lab). Interfață proprie cu fundal grafit, accente lime și o randare 3D centrală. Catalogul, categoriile, contul și coșul sunt accesibile din prima pagină.
+- Categoriile demonstrative sunt Casă și decor, Organizare, Birou și Plante. Lista are căutare, ordonare după preț și fișe de produs. Arată 12 produse odată și încarcă imaginile la nevoie.
+- Modelele de producție și originalele rămân în Drive. Păstrează sursa, permisiunea pentru vânzarea obiectului și drepturile asupra imaginii. Marchează randările drept imagini de prezentare. Verifică termenii modelelor și imaginilor din MakerWorld înainte de publicare.
 
 ## Produse și administrare
 
@@ -30,7 +28,7 @@ Administratorul poate adăuga modele, ordona fotografii, ajusta variante și arh
 2. Notificări pe telefon pentru comandă nouă, cu acces direct la administrare. Semnalizează distinct plata confirmată. Păstrează e-mail ca rezervă și evită dublarea notificărilor la reîncercări.
 3. Stări de lucru propuse: primită, în așteptarea plății, plătită, în producție, pregătită, expediată, anulată/rambursată. Urmărește timpul disponibil pe singura imprimantă când estimezi termenul.
 
-Shopify este o opțiune de evaluat pentru plăți și notificări mobile. Confirmă costul total al platformei și procesarea plăților înainte de alegere. Ține în README pașii de configurare, testare, publicare și revenire la o versiune anterioară după ce implementarea există.
+Implementarea actuală include Stripe Checkout configurabil, D1 pentru istoricul comenzilor și cont prin autentificarea Sites. În previzualizarea privată funcționează modul de probă. Activarea comercială depinde de contul de comerciant, integrarea webhookului, confirmările din mediul Stripe de test, prețuri aprobate, livrare și condițiile firmei. Urmează panoul de administrare și notificările reale pe telefon. Vezi README.md pentru configurare.
 
 ## Tabelul de cost și preț
 

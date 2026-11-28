@@ -1,5 +1,5 @@
 # Instrucțiuni pentru proiect
 
-Pe 28 noiembrie 2026 proprietarul a ales să reia site-ul de la zero. Versiunea activă pornește de la o pagină goală. Urmează cerințele noi ale proprietarului pentru design, conținut și funcționalitate.
+La reluarea lucrului citește README.md și PROIECT.md. Citește data/catalog.json pentru categoriile și produsele actuale. Actualizează contextul după decizii sau publicări. Versiunea curentă este un magazin de obiecte fizice utile. Solicitările de proiectare personalizată aparțin unui alt proiect.
 
-Citește README.md și PROIECT.md la reluarea lucrului. Consultă istoricul Git dacă proprietarul cere recuperarea unei versiuni. Păstrează materialele brute și originale în proiectul Google Drive PROIECT-SITE-GOOGLE-DRIVE. Păstrează secretele și datele comenzilor în afara repository-ului.
+Păstrează materialele brute în proiectul Google Drive PROIECT-SITE-GOOGLE-DRIVE. Păstrează secretele și datele clienților în afara repository-ului. Păstrează accesul privat și blocarea indexării în perioada de design. Nu activa încasări sau comenzi până la aprobarea condițiilor comerciale și a catalogului.

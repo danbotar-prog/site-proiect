@@ -1,5 +1,5 @@
-# Site nou
+# Stratlab · magazin de obiecte printate 3D
 
-Punct de plecare după resetarea din 28 noiembrie 2026. Pagina activă este goală. Vezi AGENTS.md și PROIECT.md înainte de a adăuga cerințe noi.
+Prototip privat în limba română. Pagina principală prezintă colecția, categoriile, selecția de produse și filmări Bambu Lab. Numele, imaginile de produs și prețurile ilustrează designul propus.
 
-Rulează `python3 scripts/build.py` pentru a pregăti workerul. Publică în proiectul Sites existent cu manifestul din `.openai/hosting.json`. Versiunea de dinaintea resetării rămâne în istoricul Git. Pentru o eventuală revenire, verifică și compatibilitatea bazei de date.
+Pentru modificări citește AGENTS.md și PROIECT.md. Catalogul se editează în data/catalog.json. Workerul generează paginile în română și servește fișierele din public/. Rulează `python3 scripts/build.py`, apoi `npm run dev` pentru previzualizare. Publicarea folosește proiectul din .openai/hosting.json. Volumul de imagini este potrivit pentru prototip. La extinderea catalogului, mută media în stocare de obiecte și înlocuiește fișierul de date cu tabele de catalog.

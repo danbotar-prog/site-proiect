@@ -1,0 +1,70 @@
+{
+  "categories": [
+    {
+      "id": "casa",
+      "name": "Casă și organizare",
+      "short": "Casă",
+      "image": "casa",
+      "description": "Obiecte care își găsesc locul pe raft, pe masă sau lângă plante."
+    },
+    {
+      "id": "birou",
+      "name": "Birou și tehnologie",
+      "short": "Birou",
+      "image": "birou",
+      "description": "Organizatoare și suporturi pentru un birou ordonat."
+    },
+    {
+      "id": "atelier",
+      "name": "Atelier și scule",
+      "short": "Atelier",
+      "image": "atelier",
+      "description": "Suporturi practice pentru unelte și piese mici."
+    },
+    {
+      "id": "accesorii",
+      "name": "Accesorii utile",
+      "short": "Accesorii",
+      "image": "accesorii",
+      "description": "Piese compacte pentru lucrurile pe care le iei cu tine."
+    }
+  ],
+  "products": [
+    {
+      "id": "ghiveci-spirala",
+      "name": "Ghiveci Spirală",
+      "category": "casa",
+      "material": "PLA",
+      "price": 49,
+      "image": "casa",
+      "description": "Un ghiveci decorativ cu nervuri răsucite, pentru o plantă mică pe pervaz sau pe birou."
+    },
+    {
+      "id": "tavita-modulara",
+      "name": "Tăviță modulară",
+      "category": "birou",
+      "material": "PLA",
+      "price": 39,
+      "image": "birou",
+      "description": "Două compartimente pentru creioane și accesoriile mici de pe birou."
+    },
+    {
+      "id": "suport-burghie",
+      "name": "Suport pentru burghie",
+      "category": "atelier",
+      "material": "PETG",
+      "price": 29,
+      "image": "atelier",
+      "description": "Ține burghiele grupate și la îndemână pe bancul de lucru."
+    },
+    {
+      "id": "suport-telefon",
+      "name": "Suport pentru telefon",
+      "category": "accesorii",
+      "material": "PETG",
+      "price": 19,
+      "image": "accesorii",
+      "description": "Un suport de masă compact pentru a ține ecranul la vedere."
+    }
+  ]
+}

@@ -15,3 +15,9 @@ Acesta este proiectul unui site de imprimare 3D. Numele afișat, publicul, ofert
 ## Reluarea proiectului
 
 Deschide versiunea curentă a repository-ului și citește instrucțiunile înainte de a continua. Păstrează parolele, cheile API și datele clienților în afara repository-ului.
+
+## Materiale și istoric
+
+- Păstrează în proiectul Google Drive `PROIECT-SITE-GOOGLE-DRIVE` fotografiile originale, modelele 3D, sigla, textele și documentele de lucru. Verifică accesul înainte de a adăuga materiale.
+- Păstrează în GitHub codul site-ului, instrucțiunile, pașii de testare și publicare și istoricul modificărilor. Notează în documentație deciziile importante și motivul lor.
+- La reluare, folosește fișierele din versiunea curentă și consultă istoricul sau materialele din Drive când sunt relevante pentru cerere.

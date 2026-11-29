@@ -1,0 +1,82 @@
+# Arhitectură · Tekton 3D
+
+## Stivă tehnică
+
+| Strat | Alegere | De ce |
+|---|---|---|
+| Front-end | **Next.js 16** (App Router) + **TypeScript** + React 19 | Rapid, SEO bun (randare pe server), standard în industrie |
+| 3D în browser | **Three.js** | Animația din hero, vizualizarea produselor, previzualizarea din calculator |
+| Back-end / admin | **Payload CMS 3** (Etapa 2) | Rulează în aceeași aplicație Next.js; panou admin gata făcut pentru produse, categorii și media; plugin oficial de e-commerce (coș, comenzi, Stripe) |
+| Bază de date | **PostgreSQL** (Neon sau Supabase) | Robustă, standard, copii de siguranță ușoare |
+| Media | Stocare S3-compatibilă (**Cloudflare R2**) | Poze, clipuri, fișiere 3D, fără să încarce serverul |
+| Plăți | **Stripe** (+ Netopia opțional) | RON, carduri, Apple/Google Pay |
+| Emailuri | **Resend** | Emailuri tranzacționale simple |
+| Stil | CSS simplu cu variabile (fără framework) | Control total asupra designului, fără dependențe în plus |
+
+De ce Payload și nu Shopify/WooCommerce: calculatorul de preț din fișier 3D și fluxul de comenzi personalizate necesită cod propriu. Payload oferă un admin complet fără costuri lunare de platformă și fără blocare la un furnizor.
+
+## Structura codului
+
+```
+src/
+  app/
+    (frontend)/              # site-ul public
+      [locale]/              # /ro și /en
+        layout.tsx           # <html>, fonturi, header, footer
+        page.tsx             # prima pagină
+      globals.css            # variabile de design + stiluri
+    (payload)/               # (Etapa 2) panoul /admin și API-ul Payload
+  components/                # componente reutilizabile (Header, Hero, Footer…)
+  content/                   # textele site-ului: ro.ts, en.ts, types.ts
+  lib/                       # utilitare (i18n, calculator de preț…)
+public/                      # fișiere statice (favicon etc.)
+docs/                        # documentația proiectului
+```
+
+## Rute
+
+| Rută | Etapă | Conținut |
+|---|---|---|
+| `/` | 1 | Redirecționare la `/ro` |
+| `/ro`, `/en` | 1 | Prima pagină |
+| `/[locale]/catalog` | 2 | Toate produsele, filtre, căutare |
+| `/[locale]/catalog/[categorie]` | 2 | Produsele unei categorii |
+| `/[locale]/produs/[slug]` | 2 | Pagina de produs |
+| `/[locale]/calculator` | 3 | Calculator de preț pentru clienți |
+| `/[locale]/cont` | 4 | Contul clientului |
+| `/[locale]/cos`, `/checkout` | 5 | Coș și plată |
+| `/admin` | 2 | Panoul de administrare |
+
+## Model de date (Etapa 2)
+
+- **Categorii:** nume (RO/EN), slug, descriere, imagine, părinte (subcategorii), ordine.
+- **Produse:** nume, slug, descriere (RO/EN, text formatat), categorie(i), galerie (imagini), clipuri (MP4), fișier 3D, SKU, preț, preț redus, stoc / termen de producție, variante, greutate, dimensiuni, material(e), recomandat (da/nu), status, SEO, licență și sursă model.
+- **Materiale:** nume (PLA, PETG, ABS, ASA, TPU…), densitate (g/cm³), preț (lei/kg), culori disponibile, proprietăți.
+- **Media:** imagini (redimensionate automat în mai multe mărimi), video, fișiere 3D.
+- **Clienți** (Etapa 4), **Comenzi**, **Coșuri**, **Coduri de reducere** (Etapa 5).
+- **Setări calculator** (Etapa 3, global): tarife și parametri.
+
+## Calculator de preț (Etapa 3)
+
+```
+greutate (g)      = volum (cm³) × densitate (g/cm³) × factor umplere
+factor umplere    = pereți + (1 − pereți) × infill%        (aprox., parametru setabil)
+timp (ore)        = volum / viteză volumetrică material (cm³/oră) × factor calitate
+
+cost material     = greutate × preț material (lei/g)
+cost imprimantă   = timp × tarif oră imprimantă (lei/oră)
+cost energie      = timp × consum (kW) × preț kWh
+cost manoperă     = post-procesare setabilă (suporturi, șlefuire, vopsire)
+
+preț fără TVA     = max(preț minim, (material + imprimantă + energie + manoperă + taxă pornire) × (1 + marjă))
+reducere cantitate (de ex. 10+ buc = −10%)
+preț final        = preț fără TVA × (1 + TVA)       TVA România: 21% (de verificat la implementare)
+```
+
+Calculul se face în browser, ca să fie instant; serverul îl recalculează la plasarea comenzii, ca prețul să nu poată fi modificat de client.
+
+## Securitate și date
+
+- Secrete doar în variabile de mediu (`.env` local, setările hostingului în producție).
+- Datele de card nu ating niciodată serverul nostru (le procesează Stripe).
+- În perioada de dezvoltare: `noindex` activ (setat în `layout.tsx`, câmpul `robots`).

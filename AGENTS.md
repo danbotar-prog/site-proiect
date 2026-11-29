@@ -1,5 +1,68 @@
-# Instrucțiuni pentru proiect
+# AGENTS.md · Tekton 3D
 
-La reluarea lucrului citește README.md și PROIECT.md. Citește data/catalog.json pentru categoriile și produsele actuale. Actualizează contextul după decizii sau publicări. Versiunea curentă este un magazin de obiecte fizice utile. Solicitările de proiectare personalizată aparțin unui alt proiect.
+> **Citește acest fișier primul, la începutul fiecărei sesiuni.** Este memoria proiectului.
+> La finalul fiecărei sesiuni, actualizează secțiunile **Stare curentă** și **Jurnal sesiuni**.
 
-Păstrează materialele brute în proiectul Google Drive PROIECT-SITE-GOOGLE-DRIVE. Păstrează secretele și datele clienților în afara repository-ului. Păstrează accesul privat și blocarea indexării în perioada de design. Nu activa încasări sau comenzi până la aprobarea condițiilor comerciale și a catalogului.
+## 1. Ce construim
+
+Magazin online profesionist pentru **Tekton 3D**, o firmă care produce și vinde piese și obiecte
+imprimate 3D din plastic, în România. Site bilingv (română principal, engleză secundar).
+
+Fluxul principal (funnel): vizitator → **Catalog piese** / **Calculator de preț** → coș → plată → cont client.
+
+## 2. Roluri
+
+- **Owner de proiect (Claude):** decide arhitectura, designul, textele și marketingul; propune, documentează și implementează.
+- **Client (proprietarul firmei):** aprobă direcția, oferă informații de business (produse, prețuri, date firmă) și validează rezultatul.
+- Deciziile care țin de bani, date legale sau conturi externe (hosting, domeniu, plăți, firmă) **se confirmă cu clientul** înainte de implementare.
+
+## 3. Documente (citește-le în ordinea asta)
+
+| Fișier | Conține |
+|---|---|
+| `AGENTS.md` | Contextul, regulile, starea curentă și jurnalul (acest fișier) |
+| `docs/PLAN.md` | Planul pe etape, cu bife: ce e gata și ce urmează |
+| `docs/BRAND.md` | Nume, origine, sloganuri, culori, ton, verificări de marcă |
+| `docs/ARHITECTURA.md` | Stiva tehnică, structura codului, modelul de date, calculatorul de preț |
+| `arhiva/prototip-stratlab/` | Prototip vechi (alt nume, altă platformă). Doar referință, nu se mai dezvoltă |
+
+## 4. Reguli de lucru
+
+1. Nu pierde contextul: orice decizie nouă se scrie în `docs/` și în jurnalul de mai jos.
+2. Textele site-ului stau în `src/content/ro.ts` și `src/content/en.ts`, nu direct în componente.
+3. Culorile și spațierile vin din variabilele CSS din `src/app/(frontend)/globals.css`; nu inventa culori noi în componente.
+4. Secrete (chei API, parole, date clienți) **niciodată** în repository; doar în `.env` (ignorat de git) sau în setările hostingului.
+5. Nu activa plăți reale și nu indexa site-ul în Google până la aprobarea clientului (vezi `docs/PLAN.md`, Etapa 7).
+6. Fără recenzii, prețuri sau produse inventate prezentate ca reale. Conținutul demonstrativ se marchează clar ca demonstrativ.
+7. Modele 3D luate de pe MakerWorld, Printables etc.: se vând fizic doar cu licență comercială verificată; sursa, autorul și licența se notează la produs.
+8. Lucrează pe ramuri (branch), cu commit-uri mici și mesaje clare în română.
+9. Înainte de commit: `npm run build` trebuie să treacă.
+
+## 5. Comenzi
+
+```bash
+npm install        # instalare dependențe
+npm run dev        # server local: http://localhost:3000 (redirecționează la /ro)
+npm run build      # build de producție (verificare obligatorie înainte de commit)
+npm run start      # rulează build-ul de producție
+```
+
+## 6. Stare curentă
+
+- **Etapa:** 1 · Prima pagină, realizată (vezi `docs/PLAN.md`).
+- **Funcționează:** pagina principală în română (`/ro`) și engleză (`/en`), design întunecat, obiect 3D animat în hero, secțiuni de funnel.
+- **Încă demonstrativ:** categoriile, produsele recomandate și exemplul de calculator sunt date de prezentare din `src/content/`.
+- **Urmează:** Etapa 2, back-end cu Payload CMS: produse, categorii, media, căutare (vezi `docs/PLAN.md`).
+- **De la client:** date firmă (CUI, adresă, telefon, email), lista reală de categorii și produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
+
+## 7. Jurnal sesiuni
+
+### 2026-11-29 · Sesiunea 1
+- S-a ales numele **Tekton 3D** (din grecescul *tekton* = meșter, constructor), după variantele analizate: Stratum, Vertex, Cubix, Stereon, Archetekton, Tecton.
+- Verificare preliminară de marcă: nicio firmă „Tekton 3D” găsită; există mărci TEKTON în SUA (scule) și o înregistrare internațională TEKTON (2026) cu acoperire UE neconfirmată; clientul spune că există un „Tekton Lab”. **De verificat de client în TMview, clasele 20, 40, 42** (detalii în `docs/BRAND.md`).
+- Sloganuri: „De la idee la realitate” / „From idea to reality” și „Build. Shape. Create.”
+- Cerințe stabilite: catalog pe categorii cu căutare, conturi client, plăți, panou de administrare (produse cu poze, clipuri, descrieri), calculator automat de preț din fișier 3D.
+- Design cerut: temă închisă, negru, alb strălucitor, albastru; fluid; funnel clar spre comandă.
+- Prototipul vechi „Stratlab” (platformă ChatGPT hosting) a fost mutat în `arhiva/prototip-stratlab/`. Din el reiese că atelierul ar fi în Apuseni și că se folosesc imprimante Bambu Lab (**de confirmat**).
+- Stivă aleasă: Next.js 16 + TypeScript; back-end Payload CMS 3 + PostgreSQL (Etapa 2); plăți Stripe, cu Netopia ca alternativă.
+- Realizat: documentația (`AGENTS.md`, `docs/`) și prima pagină.

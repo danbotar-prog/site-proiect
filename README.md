@@ -1,5 +1,17 @@
-# Stratlab · magazin de obiecte printate 3D
+# Tekton 3D
 
-Prototip privat în limba română. Pagina principală prezintă colecția, categoriile, selecția de produse și filmări Bambu Lab. Numele, imaginile de produs și prețurile ilustrează designul propus.
+Magazin online pentru piese și obiecte imprimate 3D din plastic. *De la idee la realitate.*
 
-Pentru modificări citește AGENTS.md și PROIECT.md. Catalogul se editează în data/catalog.json. Workerul generează paginile în română și servește fișierele din public/. Rulează `python3 scripts/build.py`, apoi `npm run dev` pentru previzualizare. Publicarea folosește proiectul din .openai/hosting.json. Volumul de imagini este potrivit pentru prototip. La extinderea catalogului, mută media în stocare de obiecte și înlocuiește fișierul de date cu tabele de catalog.
+- **Context, reguli și jurnal:** [`AGENTS.md`](AGENTS.md), de citit primul
+- **Plan pe etape:** [`docs/PLAN.md`](docs/PLAN.md)
+- **Brand:** [`docs/BRAND.md`](docs/BRAND.md)
+- **Arhitectură:** [`docs/ARHITECTURA.md`](docs/ARHITECTURA.md)
+
+## Pornire
+
+```bash
+npm install
+npm run dev
+```
+
+Site-ul local: http://localhost:3000 (română la `/ro`, engleză la `/en`).

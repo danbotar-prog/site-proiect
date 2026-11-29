@@ -5,7 +5,7 @@ export const ro = {
   meta: {
     title: 'Tekton 3D · Piese și obiecte imprimate 3D',
     description:
-      'Tekton 3D produce piese tehnice, piese de schimb și obiecte personalizate imprimate 3D din plastic. De la idee la realitate, cu livrare în toată România.',
+      'Tekton 3D produce piese tehnice, piese de schimb și obiecte personalizate imprimate 3D din plastic. De la idee la realitate, cu livrare rapidă prin curier.',
   },
   nav: {
     catalog: 'Catalog piese',
@@ -23,7 +23,7 @@ export const ro = {
     skip: 'Sari la conținut',
   },
   hero: {
-    eyebrow: 'Atelier de imprimare 3D · România',
+    eyebrow: 'Atelier de imprimare 3D · Piese la comandă',
     title: ['De la idee', 'la realitate.'],
     lead: 'Piese tehnice, piese de schimb și obiecte personalizate, imprimate 3D din plastic de calitate. Alegi din catalog sau încarci propriul model și afli prețul pe loc.',
     ctaPrimary: 'Catalog piese',
@@ -85,7 +85,7 @@ export const ro = {
       { title: 'Încarci modelul', text: 'Fișier STL, OBJ sau 3MF, ori o poză și dimensiunile piesei.' },
       { title: 'Afli prețul', text: 'Calculatorul estimează pe loc greutatea, timpul și costul.' },
       { title: 'Producem', text: 'Imprimăm, curățăm și verificăm fiecare piesă înainte de livrare.' },
-      { title: 'Livrăm', text: 'Prin curier sau easybox, oriunde în România.' },
+      { title: 'Livrăm', text: 'Prin curier sau easybox, direct la ușa ta.' },
     ],
   },
   calculator: {
@@ -141,7 +141,7 @@ export const ro = {
       { q: 'Ce fișiere acceptați?', a: 'STL, OBJ și 3MF. Dacă nu ai un model 3D, trimite o poză sau o schiță cu dimensiunile și îl proiectăm noi.' },
       { q: 'Cât durează o comandă?', a: 'Produsele din catalog pleacă de obicei în 2–4 zile lucrătoare. Piesele personalizate depind de mărime și complexitate; termenul îl afli înainte de plată.' },
       { q: 'Cum se calculează prețul?', a: 'Din greutatea materialului, timpul de imprimare și finisare. Calculatorul îți arată prețul înainte să comanzi.' },
-      { q: 'Livrați în toată țara?', a: 'Da, prin curier sau în easybox, oriunde în România.' },
+      { q: 'Livrați în toată țara?', a: 'Da, prin curier sau în easybox, în toată țara.' },
       { q: 'Pot returna un produs?', a: 'Produsele din catalog pot fi returnate în 14 zile. Piesele realizate după specificațiile tale nu pot fi returnate, conform legii, dar îți refacem gratuit orice piesă cu defect.' },
     ],
   },
@@ -153,7 +153,7 @@ export const ro = {
   },
   footer: {
     tagline: 'Build. Shape. Create.',
-    about: 'Piese și obiecte imprimate 3D din plastic, produse în România.',
+    about: 'Piese și obiecte imprimate 3D din plastic, produse în atelierul nostru.',
     shop: 'Magazin',
     help: 'Ajutor',
     legal: 'Legal',

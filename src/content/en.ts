@@ -5,7 +5,7 @@ export const en: Dictionary = {
   meta: {
     title: 'Tekton 3D · 3D printed parts and objects',
     description:
-      'Tekton 3D makes technical parts, spare parts and custom objects, 3D printed in plastic. From idea to reality, delivered across Romania.',
+      'Tekton 3D makes technical parts, spare parts and custom objects, 3D printed in plastic. From idea to reality, with fast courier delivery.',
   },
   nav: {
     catalog: 'Parts catalog',
@@ -23,12 +23,12 @@ export const en: Dictionary = {
     skip: 'Skip to content',
   },
   hero: {
-    eyebrow: '3D printing workshop · Romania',
+    eyebrow: '3D printing workshop · Made to order',
     title: ['From idea', 'to reality.'],
     lead: 'Technical parts, spare parts and custom objects, 3D printed in quality plastic. Pick from the catalog or upload your own model and get the price instantly.',
     ctaPrimary: 'Parts catalog',
     ctaSecondary: 'Calculate the price',
-    trust: ['Precision down to 0.1 mm', 'Delivery across Romania', 'Secure payment'],
+    trust: ['Precision down to 0.1 mm', 'Nationwide delivery', 'Secure payment'],
     printing: 'Printing',
     done: 'Done',
     spec: 'PETG · 0.12 mm layer',
@@ -85,7 +85,7 @@ export const en: Dictionary = {
       { title: 'Upload your model', text: 'An STL, OBJ or 3MF file, or a photo with the dimensions.' },
       { title: 'Get the price', text: 'The calculator instantly estimates weight, time and cost.' },
       { title: 'We print', text: 'We print, clean and check every part before shipping.' },
-      { title: 'We deliver', text: 'By courier or easybox locker, anywhere in Romania.' },
+      { title: 'We deliver', text: 'By courier or easybox locker, right to your door.' },
     ],
   },
   calculator: {
@@ -141,7 +141,7 @@ export const en: Dictionary = {
       { q: 'Which files do you accept?', a: 'STL, OBJ and 3MF. No 3D model? Send a photo or a sketch with the dimensions and we will design it.' },
       { q: 'How long does an order take?', a: 'Catalog products usually ship in 2–4 business days. Custom parts depend on size and complexity; you will know the lead time before paying.' },
       { q: 'How is the price calculated?', a: 'From the material weight, print time and finishing. The calculator shows the price before you order.' },
-      { q: 'Do you deliver nationwide?', a: 'Yes, by courier or easybox locker, anywhere in Romania.' },
+      { q: 'Do you deliver nationwide?', a: 'Yes, by courier or easybox locker, nationwide.' },
       { q: 'Can I return a product?', a: 'Catalog products can be returned within 14 days. Parts made to your specifications cannot be returned by law, but we reprint any defective part for free.' },
     ],
   },
@@ -153,7 +153,7 @@ export const en: Dictionary = {
   },
   footer: {
     tagline: 'Build. Shape. Create.',
-    about: '3D printed plastic parts and objects, made in Romania.',
+    about: '3D printed plastic parts and objects, made in our workshop.',
     shop: 'Shop',
     help: 'Help',
     legal: 'Legal',

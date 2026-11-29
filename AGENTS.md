@@ -50,13 +50,19 @@ npm run start      # rulează build-ul de producție
 ## 6. Stare curentă
 
 - **Etapa:** 1 · Prima pagină, realizată (vezi `docs/PLAN.md`).
-- **Funcționează:** pagina principală în română (`/ro`) și engleză (`/en`), design întunecat, obiect 3D animat în hero, secțiuni de funnel.
+- **Funcționează:** pagina principală în română (`/ro`) și engleză (`/en`), design întunecat, „Cubul Tekton” 3D în hero (`src/lib/tektonScene.ts`), secțiuni de funnel.
 - **Categorii:** cele 9 categorii finale din `docs/CATALOG.md` apar pe prima pagină.
 - **Încă demonstrativ:** produsele recomandate și exemplul de calculator sunt date de prezentare din `src/content/`.
 - **Urmează:** Etapa 2, back-end cu Payload CMS: produse, categorii, media, căutare (vezi `docs/PLAN.md`).
 - **De la client:** date firmă (CUI, adresă, telefon, email), localitatea atelierului, imprimantele folosite, primele produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
 
 ## 7. Jurnal sesiuni
+
+### 2026-11-29 · Sesiunea 1 (continuare)
+- Figura din hero (nodul albastru) a fost înlocuită, la cererea clientului, cu **„Cubul Tekton”**: cubul din logo, imprimat voxel cu voxel, cu umplutură internă vizibilă, colț decupat și „T”-ul luminos pe fața de sus. Codul e comun pentru site și previzualizare (`src/lib/tektonScene.ts`).
+- Eliminate din textele site-ului mențiunile despre localitate/țară („România”), la cererea clientului.
+- Previzualizarea se regenerează cu scriptul descris în `docs/ARHITECTURA.md` (export static + three r128).
+- Următorul subiect: încărcarea produselor pe categorii și automatizarea importului de pe alte site-uri (de discutat, vezi Decizii deschise în `docs/PLAN.md`).
 
 ### 2026-11-29 · Sesiunea 1
 - S-a ales numele **Tekton 3D** (din grecescul *tekton* = meșter, constructor), după variantele analizate: Stratum, Vertex, Cubix, Stereon, Archetekton, Tecton.

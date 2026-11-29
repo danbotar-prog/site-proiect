@@ -5,7 +5,7 @@
 | Strat | Alegere | De ce |
 |---|---|---|
 | Front-end | **Next.js 16** (App Router) + **TypeScript** + React 19 | Rapid, SEO bun (randare pe server), standard în industrie |
-| 3D în browser | **Three.js** | Animația din hero, vizualizarea produselor, previzualizarea din calculator |
+| 3D în browser | **Three.js** | Animația din hero („Cubul Tekton”, `src/lib/tektonScene.ts`), vizualizarea produselor, previzualizarea din calculator |
 | Back-end / admin | **Payload CMS 3** (Etapa 2) | Rulează în aceeași aplicație Next.js; panou admin gata făcut pentru produse, categorii și media; plugin oficial de e-commerce (coș, comenzi, Stripe) |
 | Bază de date | **PostgreSQL** (Neon sau Supabase) | Robustă, standard, copii de siguranță ușoare |
 | Media | Stocare S3-compatibilă (**Cloudflare R2**) | Poze, clipuri, fișiere 3D, fără să încarce serverul |
@@ -80,3 +80,12 @@ Calculul se face în browser, ca să fie instant; serverul îl recalculează la 
 - Secrete doar în variabile de mediu (`.env` local, setările hostingului în producție).
 - Datele de card nu ating niciodată serverul nostru (le procesează Stripe).
 - În perioada de dezvoltare: `noindex` activ (setat în `layout.tsx`, câmpul `robots`).
+
+## Previzualizare statică (până la hosting)
+
+Până la Etapa 7, clientul vede site-ul printr-o previzualizare publicată ca Artifact privat pe claude.ai
+(linkul e în `AGENTS.md`). Ea se obține astfel:
+1. build temporar cu `output: 'export'` în `next.config.ts` (apoi se revine la configurația normală);
+2. din `out/ro.html` și `out/en.html` se ia conținutul paginii, fără scripturile Next.js; CSS-ul se include în pagină;
+3. interactivitatea se refac în JavaScript simplu (meniu, limbă, calculator), iar scena 3D folosește același
+   `src/lib/tektonScene.ts`, transpilat cu TypeScript și rulat cu three.js r128 de pe cdnjs.

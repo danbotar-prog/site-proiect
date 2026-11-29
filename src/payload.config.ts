@@ -9,6 +9,7 @@ import sharp from 'sharp';
 import { fileURLToPath } from 'url';
 import { Categories } from './collections/Categories';
 import { Media } from './collections/Media';
+import { ModelImports } from './collections/ModelImports';
 import { Models3D } from './collections/Models3D';
 import { Products } from './collections/Products';
 import { Users } from './collections/Users';
@@ -26,7 +27,7 @@ export default buildConfig({
     meta: { titleSuffix: ' · Tekton 3D Admin' },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Products, Categories, Media, Models3D, Users],
+  collections: [Products, ModelImports, Categories, Media, Models3D, Users],
   editor: lexicalEditor(),
   i18n: { supportedLanguages: { ro, en }, fallbackLanguage: 'ro' },
   localization: {

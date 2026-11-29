@@ -25,6 +25,7 @@ Fluxul principal (funnel): vizitator → **Catalog piese** / **Calculator de pre
 | `docs/BRAND.md` | Nume, origine, sloganuri, culori, ton, verificări de marcă |
 | `docs/ARHITECTURA.md` | Stiva tehnică, structura codului, modelul de date, calculatorul de preț |
 | `docs/CATALOG.md` | Categoriile și subcategoriile catalogului, regulile pentru produse |
+| `docs/MAKERWORLD-LISTA.md` | Lista de completat cu cele mai populare 10 modele MakerWorld pe categorie |
 
 ## 4. Reguli de lucru
 
@@ -58,10 +59,17 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **Categorii:** cele 9 categorii finale din `docs/CATALOG.md` apar pe prima pagină.
 - **Încă demonstrativ:** produsele recomandate și exemplul de calculator sunt date de prezentare din `src/content/`.
 - **Back-end:** Payload CMS la `/admin` (în română): Produse, Categorii, Poze și clipuri, Modele 3D, Echipa. Paginile `/catalog`, `/catalog/[categorie]`, `/produs/[slug]` citesc din baza de date.
-- **Urmează:** lista de modele MakerWorld pe categorii (cu licențe), import asistat din link, calculatorul de preț (Etapa 3).
+- **Import:** admin → Catalog → Import din linkuri: linkuri MakerWorld/Printables/Thingiverse → produse-ciornă în categoria aleasă.
+- **Urmează:** linkurile reale de la client (`docs/MAKERWORLD-LISTA.md`), hosting (decizie client), calculatorul de preț (Etapa 3).
 - **De la client:** date firmă (CUI, adresă, telefon, email), localitatea atelierului, imprimantele folosite, primele produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
 
 ## 7. Jurnal sesiuni
+
+### 2026-11-29 · Sesiunea 1 (partea 5)
+- Clientul: „în prima fază, modelele de pe MakerWorld”. Construit **Import din linkuri** (`src/collections/ModelImports.ts`, `src/lib/modelLinks.ts`): numele se deduce din adresă, licența pornește ca „standard MakerWorld” (nu se poate vinde), produsele sunt ciorne.
+- Adăugat câmpul calculat `licenseStatus` la produse, vizibil ca coloană în admin.
+- Creată lista de completat `docs/MAKERWORLD-LISTA.md` (9 categorii × 10 linkuri).
+- Notă tehnică: în producție (`next start`) Payload nu actualizează singur schema bazei de date; pentru PostgreSQL sunt necesare migrații (trecut în PLAN, Etapa 7).
 
 ### 2026-11-29 · Sesiunea 1 (partea 4)
 - Creat mediul cloud personal `site-proiect` (acces suplimentar doar la makerworld.com), la cererea clientului.
@@ -93,3 +101,13 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - Categorii stabilite de owner, inspirate din MakerWorld (Bambu Lab): 9 categorii principale cu subcategorii (`docs/CATALOG.md`).
 - Localitatea atelierului: **nestabilită**; pe site apare doar „România”.
 - Previzualizare a primei pagini publicată ca Artifact privat pe claude.ai (https://claude.ai/artifact/AePUBf8YGL7mx59r5FhQch). E o copie statică, generată din export: la schimbări în cod trebuie regenerată. Site-ul real nu are încă hosting (Etapa 7).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

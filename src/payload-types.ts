@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     products: Product;
+    'model-imports': ModelImport;
     categories: Category;
     media: Media;
     models3d: Models3D;
@@ -80,6 +81,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     products: ProductsSelect<false> | ProductsSelect<true>;
+    'model-imports': ModelImportsSelect<false> | ModelImportsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     models3d: Models3DSelect<false> | Models3DSelect<true>;
@@ -175,6 +177,10 @@ export interface Product {
   slug: string;
   category: number | Category;
   sku?: string | null;
+  /**
+   * Computed automatically.
+   */
+  licenseStatus?: ('own' | 'ok' | 'missing') | null;
   featured?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -271,6 +277,23 @@ export interface Category {
   createdAt: string;
 }
 /**
+ * Paste model links (one per line), pick a category and save. Draft products are created automatically.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "model-imports".
+ */
+export interface ModelImport {
+  id: number;
+  label?: string | null;
+  category: number | Category;
+  links: string;
+  summary?: string | null;
+  report?: string | null;
+  products?: (number | Product)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -325,6 +348,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'products';
         value: number | Product;
+      } | null)
+    | ({
+        relationTo: 'model-imports';
+        value: number | ModelImport;
       } | null)
     | ({
         relationTo: 'categories';
@@ -417,10 +444,25 @@ export interface ProductsSelect<T extends boolean = true> {
   slug?: T;
   category?: T;
   sku?: T;
+  licenseStatus?: T;
   featured?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "model-imports_select".
+ */
+export interface ModelImportsSelect<T extends boolean = true> {
+  label?: T;
+  category?: T;
+  links?: T;
+  summary?: T;
+  report?: T;
+  products?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

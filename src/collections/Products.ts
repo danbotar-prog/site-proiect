@@ -14,7 +14,7 @@ export const Products: CollectionConfig = {
   admin: {
     group: { ro: 'Catalog', en: 'Catalog' },
     useAsTitle: 'title',
-    defaultColumns: ['title', 'category', 'price', '_status', 'updatedAt'],
+    defaultColumns: ['title', 'category', 'licenseStatus', 'price', '_status'],
     listSearchableFields: ['title', 'sku'],
   },
   versions: { drafts: true },
@@ -143,12 +143,25 @@ export const Products: CollectionConfig = {
     },
     { name: 'category', type: 'relationship', relationTo: 'categories', required: true, label: { ro: 'Categorie', en: 'Category' }, admin: { position: 'sidebar' } },
     { name: 'sku', type: 'text', label: { ro: 'Cod produs (SKU)', en: 'SKU' }, admin: { position: 'sidebar' } },
+    {
+      name: 'licenseStatus',
+      type: 'select',
+      label: { ro: 'Licență', en: 'License' },
+      admin: { position: 'sidebar', readOnly: true, description: { ro: 'Se calculează automat din tabul „Sursă și licență”.', en: 'Computed automatically.' } },
+      options: [
+        { label: { ro: 'Design propriu', en: 'Own design' }, value: 'own' },
+        { label: { ro: 'OK pentru vânzare', en: 'OK to sell' }, value: 'ok' },
+        { label: { ro: 'Lipsește licența comercială', en: 'Commercial license missing' }, value: 'missing' },
+      ],
+    },
     { name: 'featured', type: 'checkbox', label: { ro: 'Recomandat pe prima pagină', en: 'Featured on homepage' }, admin: { position: 'sidebar' } },
   ],
   hooks: {
     beforeChange: [
       ({ data }) => {
         const src = data.source ?? {};
+        data.licenseStatus =
+          !src.type || src.type === 'tekton' ? 'own' : COMMERCIAL_LICENSES.includes(src.license) || src.commercialLicense === true ? 'ok' : 'missing';
         if (data._status === 'published' && src.type && src.type !== 'tekton') {
           const allowed = COMMERCIAL_LICENSES.includes(src.license) || src.commercialLicense === true;
           if (!allowed) {

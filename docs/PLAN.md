@@ -38,8 +38,9 @@ Ordinea etapelor e gândită astfel încât fiecare să se sprijine pe cea anter
 - [ ] Prima pagină citește categoriile și produsele recomandate din admin
 - [ ] Vizualizare 3D a produsului (rotire 360°)
 - [ ] Import rapid de produse (CSV) **(client: lista de produse)**
-- [ ] Import asistat din link (MakerWorld / Printables): preia nume, autor, licență, link și statistici; produsul se creează ca ciornă. Pozele și fișierele 3D se adaugă după obținerea licenței comerciale (vezi `docs/CATALOG.md`)
-- [ ] Listă de 10 modele populare pe categorie, cu licența fiecăruia, pentru achiziția de licențe (owner)
+- [x] Import în masă din linkuri (MakerWorld, Printables, Thingiverse): admin → Catalog → Import din linkuri; creează ciorne în categoria aleasă, fără duplicate
+- [x] Coloana „Licență” în lista de produse (design propriu / OK pentru vânzare / lipsește licența comercială)
+- [ ] Listă de 10 modele populare pe categorie, cu licența fiecăruia (`docs/MAKERWORLD-LISTA.md`) **(client, din browser: MakerWorld blochează accesul automat)**
 
 ## Etapa 3 · Calculator automat de preț
 - [ ] Citire STL, OBJ, 3MF în browser: volum, dimensiuni, suprafață
@@ -79,6 +80,7 @@ Ordinea etapelor e gândită astfel încât fiecare să se sprijine pe cea anter
   - C. **VPS Hetzner CX23** (~5,5–6 €/lună) + Coolify: cel mai ieftin, control total, necesită puțină administrare
   - Găzduirea clasică românească (cPanel) nu e potrivită pentru Next.js + Payload
 - [ ] Email profesional (contact@tekton3d.ro)
+- [ ] Migrații Payload pentru PostgreSQL (`payload migrate:create` / `migrate`) înainte de prima publicare
 - [ ] Copii de siguranță automate pentru bază de date și media
 - [ ] Monitorizare erori și disponibilitate
 - [ ] Testare completă (telefon, desktop, plăți de test)

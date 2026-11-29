@@ -52,7 +52,7 @@ export default async function LocaleLayout({
       <body>
         <Header dict={dict} locale={locale} />
         <main id="continut">{children}</main>
-        <Footer dict={dict} />
+        <Footer dict={dict} locale={locale} />
         <Reveal />
       </body>
     </html>

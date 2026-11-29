@@ -24,15 +24,22 @@ Ordinea etapelor e gândită astfel încât fiecare să se sprijine pe cea anter
 - [ ] Poze și clipuri proprii cu produse și atelier (client)
 
 ## Etapa 2 · Back-end: catalog și administrare
-- [ ] Payload CMS 3 integrat în aceeași aplicație Next.js (panou admin la `/admin`)
-- [ ] Bază de date PostgreSQL
+- [x] Payload CMS 3 integrat în aceeași aplicație Next.js (panou admin la `/admin`, în limba română)
+- [x] Bază de date: SQLite local (`tekton.db`), PostgreSQL în producție (prin `DATABASE_URL`)
 - [ ] Stocare media în cloud (poze, clipuri MP4, fișiere 3D), cu redimensionare automată a imaginilor
-- [ ] Colecții: Produse, Categorii (cu subcategorii), Materiale, Media, Pagini
-- [ ] Produs: nume și descriere RO/EN, galerie foto, clipuri, fișier 3D, SKU, preț, preț redus, stoc sau termen de producție, variante (culoare, material, mărime), SEO, status publicat / ciornă
-- [ ] Pagini: `/catalog`, `/catalog/[categorie]`, `/produs/[slug]`, cu filtre, sortare și căutare
+- [x] Colecții: Produse, Categorii (cu subcategorii), Poze și clipuri, Modele 3D, Echipa
+- [ ] Colecții: Materiale (pentru calculator), Pagini
+- [x] Produs: nume și descriere RO/EN, galerie foto și clipuri, fișier 3D, SKU, preț, preț redus, termen de producție, materiale, culori, dimensiuni, ciornă / publicat, sursă și licență
+- [x] Blocarea publicării pentru modele preluate fără licență comercială
+- [x] Categoriile din `docs/CATALOG.md` încărcate automat (`npm run seed`)
+- [x] Pagini: `/catalog`, `/catalog/[categorie]`, `/produs/[slug]`, cu filtre pe categorii, subcategorii și căutare
+- [ ] Sortare (preț, noutăți) și filtre după material
+- [ ] SEO pe produs (titlu, descriere personalizate)
 - [ ] Prima pagină citește categoriile și produsele recomandate din admin
 - [ ] Vizualizare 3D a produsului (rotire 360°)
 - [ ] Import rapid de produse (CSV) **(client: lista de produse)**
+- [ ] Import asistat din link (MakerWorld / Printables): preia nume, autor, licență, link și statistici; produsul se creează ca ciornă. Pozele și fișierele 3D se adaugă după obținerea licenței comerciale (vezi `docs/CATALOG.md`)
+- [ ] Listă de 10 modele populare pe categorie, cu licența fiecăruia, pentru achiziția de licențe (owner)
 
 ## Etapa 3 · Calculator automat de preț
 - [ ] Citire STL, OBJ, 3MF în browser: volum, dimensiuni, suprafață

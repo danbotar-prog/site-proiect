@@ -1,0 +1,46 @@
+import { postgresAdapter } from '@payloadcms/db-postgres';
+import { sqliteAdapter } from '@payloadcms/db-sqlite';
+import { lexicalEditor } from '@payloadcms/richtext-lexical';
+import { en } from '@payloadcms/translations/languages/en';
+import { ro } from '@payloadcms/translations/languages/ro';
+import path from 'path';
+import { buildConfig } from 'payload';
+import sharp from 'sharp';
+import { fileURLToPath } from 'url';
+import { Categories } from './collections/Categories';
+import { Media } from './collections/Media';
+import { Models3D } from './collections/Models3D';
+import { Products } from './collections/Products';
+import { Users } from './collections/Users';
+
+const filename = fileURLToPath(import.meta.url);
+const dirname = path.dirname(filename);
+
+// Local: SQLite (fișierul tekton.db). În producție: PostgreSQL, prin DATABASE_URL=postgres://…
+const databaseUrl = process.env.DATABASE_URL || 'file:./tekton.db';
+
+export default buildConfig({
+  admin: {
+    user: Users.slug,
+    theme: 'dark',
+    meta: { titleSuffix: ' · Tekton 3D Admin' },
+    importMap: { baseDir: path.resolve(dirname) },
+  },
+  collections: [Products, Categories, Media, Models3D, Users],
+  editor: lexicalEditor(),
+  i18n: { supportedLanguages: { ro, en }, fallbackLanguage: 'ro' },
+  localization: {
+    locales: [
+      { code: 'ro', label: 'Română' },
+      { code: 'en', label: 'English' },
+    ],
+    defaultLocale: 'ro',
+    fallback: true,
+  },
+  secret: process.env.PAYLOAD_SECRET || '',
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
+  db: databaseUrl.startsWith('postgres')
+    ? postgresAdapter({ pool: { connectionString: databaseUrl } })
+    : sqliteAdapter({ client: { url: databaseUrl } }),
+  sharp,
+});

@@ -29,7 +29,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </h1>
             <p className="hero-lead">{d.hero.lead}</p>
             <div className="hero-actions">
-              <a className="btn btn-primary btn-lg" href="#catalog">
+              <a className="btn btn-primary btn-lg" href={`/${locale}/catalog`}>
                 {d.hero.ctaPrimary}
                 <Icon name="arrow" size={18} />
               </a>
@@ -75,14 +75,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <h2>{d.categories.title}</h2>
               <p className="section-lead">{d.categories.lead}</p>
             </div>
-            <a className="text-link" href="#catalog">
+            <a className="text-link" href={`/${locale}/catalog`}>
               {d.categories.all}
               <Icon name="arrow" size={16} />
             </a>
           </div>
           <div className="cat-grid">
             {d.categories.items.map((c, i) => (
-              <a key={c.slug} href="#catalog" className="cat-card" data-reveal style={{ '--i': i } as React.CSSProperties}>
+              <a key={c.slug} href={`/${locale}/catalog/${c.slug}`} className="cat-card" data-reveal style={{ '--i': i } as React.CSSProperties}>
                 <span className="cat-icon">
                   <Icon name={c.icon as IconName} size={26} />
                 </span>
@@ -261,7 +261,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <h2>{d.final.title}</h2>
             <p className="section-lead">{d.final.lead}</p>
             <div className="hero-actions center">
-              <a className="btn btn-light btn-lg" href="#catalog">
+              <a className="btn btn-light btn-lg" href={`/${locale}/catalog`}>
                 {d.final.ctaPrimary}
                 <Icon name="arrow" size={18} />
               </a>

@@ -45,18 +45,30 @@ npm install        # instalare dependențe
 npm run dev        # server local: http://localhost:3000 (redirecționează la /ro)
 npm run build      # build de producție (verificare obligatorie înainte de commit)
 npm run start      # rulează build-ul de producție
+npm run seed       # încarcă / actualizează categoriile din docs/CATALOG.md în baza de date
 ```
+
+Prima pornire locală: copiază `.env.example` în `.env`, completează `PAYLOAD_SECRET`, rulează `npm run seed`,
+pornește site-ul și creează primul cont de administrator la http://localhost:3000/admin.
 
 ## 6. Stare curentă
 
-- **Etapa:** 1 · Prima pagină, realizată (vezi `docs/PLAN.md`).
+- **Etapa:** 2 · Back-end și catalog, în lucru (vezi `docs/PLAN.md`).
 - **Funcționează:** pagina principală în română (`/ro`) și engleză (`/en`), design întunecat, „Cubul Tekton” 3D în hero (`src/lib/tektonScene.ts`), secțiuni de funnel.
 - **Categorii:** cele 9 categorii finale din `docs/CATALOG.md` apar pe prima pagină.
 - **Încă demonstrativ:** produsele recomandate și exemplul de calculator sunt date de prezentare din `src/content/`.
-- **Urmează:** Etapa 2, back-end cu Payload CMS: produse, categorii, media, căutare (vezi `docs/PLAN.md`).
+- **Back-end:** Payload CMS la `/admin` (în română): Produse, Categorii, Poze și clipuri, Modele 3D, Echipa. Paginile `/catalog`, `/catalog/[categorie]`, `/produs/[slug]` citesc din baza de date.
+- **Urmează:** lista de modele MakerWorld pe categorii (cu licențe), import asistat din link, calculatorul de preț (Etapa 3).
 - **De la client:** date firmă (CUI, adresă, telefon, email), localitatea atelierului, imprimantele folosite, primele produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
 
 ## 7. Jurnal sesiuni
+
+### 2026-11-29 · Sesiunea 1 (partea 3)
+- Etapa 2 pornită: Payload CMS 3.94 integrat (admin în română, temă întunecată), SQLite local / PostgreSQL în producție.
+- Colecții: Produse (ciornă/publicat, galerie, fișier 3D, preț, materiale, sursă și licență), Categorii (53, cu subcategorii, din `docs/CATALOG.md`), Poze și clipuri, Modele 3D, Echipa.
+- Pagini publice noi: catalog, categorie (cu subcategorii și căutare), produs (galerie, specificații, mențiunea autorului).
+- Clientul a cerut 10 modele populare pe categorie de pe MakerWorld, cu poze, fișier 3D și link. **Decizie:** nu se copiază în masă poze și fișiere 3D ale altor autori; se lucrează pe ciorne, cu licență comercială obligatorie înainte de publicare (detalii în `docs/CATALOG.md`). Site-ul blochează publicarea fără licență.
+- MakerWorld nu e accesibil din mediul de lucru al lui Claude (rețea blocată); descărcarea fișierelor 3D cere oricum cont MakerWorld.
 
 ### 2026-11-29 · Sesiunea 1 (continuare)
 - Figura din hero (nodul albastru) a fost înlocuită, la cererea clientului, cu **„Cubul Tekton”**: cubul din logo, imprimat voxel cu voxel, cu umplutură internă vizibilă, colț decupat și „T”-ul luminos pe fața de sus. Codul e comun pentru site și previzualizare (`src/lib/tektonScene.ts`).

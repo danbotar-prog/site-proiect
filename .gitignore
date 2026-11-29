@@ -7,3 +7,7 @@ dist/
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+# Payload: baza de date locală și fișierele încărcate local
+tekton.db*
+/media/
+/models3d/

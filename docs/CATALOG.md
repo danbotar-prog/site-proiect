@@ -45,3 +45,15 @@ Am adăugat categorii care pe MakerWorld nu există separat, dar se vând bine f
 - Fiecare produs are **o categorie principală** și poate avea **etichete** (de exemplu „cadou”, „bestseller”, „nou”) pentru filtre.
 - Modelele de pe MakerWorld, Printables etc. se vând **numai cu licență comercială** (multe sunt doar pentru uz personal). La fiecare produs se notează sursa, autorul și licența.
 - Modelele proprii Tekton 3D se marchează ca „Design Tekton”, ca diferențiere de brand.
+
+## Produse preluate de pe MakerWorld (decizie 2026-11-29)
+
+Clientul vrea să pornească cu cele mai populare 10 modele din fiecare categorie de pe MakerWorld, iar mai târziu să adauge și modele proprii.
+
+Cum se face, legal:
+1. Owner-ul (Claude) face lista cu cele mai populare 10 modele pe categorie: link, autor, licență, aprecieri și descărcări.
+2. Clientul cere sau cumpără **licența comercială** de la autori (multe modele MakerWorld au licența standard, care interzice vânzarea pieselor imprimate).
+3. În admin, produsul se creează ca **ciornă**, cu link, autor și licență (tabul „Sursă și licență”). Site-ul **refuză publicarea** până nu e bifată licența comercială sau până nu e aleasă o licență care permite vânzarea (CC0, CC BY, CC BY-SA).
+4. Fișierul 3D se descarcă de clientul însuși din contul lui MakerWorld (descărcarea cere autentificare) și se încarcă la produs.
+5. Pozele: se folosesc **poze proprii** ale piesei imprimate. Pozele autorului nu se copiază pe site fără acordul lui.
+6. Pe pagina produsului apare automat mențiunea „Model 3D de [autor] · Licență · link”, obligatorie pentru licențele CC BY.

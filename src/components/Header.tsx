@@ -27,13 +27,13 @@ export function Header({ dict, locale }: { dict: Dictionary; locale: Locale }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  // Etapa 2: „Catalog” va duce la /[locale]/catalog. Până atunci, linkurile duc la secțiunile primei pagini.
+  const home = `/${locale}`;
   const links = [
-    { href: '#catalog', label: t.catalog },
-    { href: '#categorii', label: t.categories },
-    { href: '#cum-functioneaza', label: t.how },
-    { href: '#calculator', label: t.calculator },
-    { href: '#intrebari', label: t.faq },
+    { href: `${home}/catalog`, label: t.catalog },
+    { href: `${home}#categorii`, label: t.categories },
+    { href: `${home}#cum-functioneaza`, label: t.how },
+    { href: `${home}#calculator`, label: t.calculator },
+    { href: `${home}#intrebari`, label: t.faq },
   ];
 
   return (
@@ -69,7 +69,7 @@ export function Header({ dict, locale }: { dict: Dictionary; locale: Locale }) {
             <Icon name="bag" />
             <span className="cart-count">0</span>
           </button>
-          <a className="btn btn-primary btn-sm hide-md" href="#calculator">
+          <a className="btn btn-primary btn-sm hide-md" href={`${home}#calculator`}>
             {t.quote}
           </a>
           <button
@@ -94,7 +94,7 @@ export function Header({ dict, locale }: { dict: Dictionary; locale: Locale }) {
             </a>
           ))}
         </nav>
-        <a className="btn btn-primary" href="#calculator" onClick={() => setOpen(false)}>
+        <a className="btn btn-primary" href={`${home}#calculator`} onClick={() => setOpen(false)}>
           {t.quote}
         </a>
       </div>

@@ -1,7 +1,8 @@
-import type { Dictionary } from '@/lib/i18n';
+import type { Dictionary, Locale } from '@/lib/i18n';
 import { Logo } from './Logo';
 
-export function Footer({ dict }: { dict: Dictionary }) {
+export function Footer({ dict, locale }: { dict: Dictionary; locale: Locale }) {
+  const home = `/${locale}`;
   const f = dict.footer;
   const year = new Date().getFullYear();
   // Paginile legale se creează în Etapa 6; până atunci linkurile interne sunt marcate cu „#”.
@@ -16,15 +17,15 @@ export function Footer({ dict }: { dict: Dictionary }) {
         </div>
         <div>
           <h3>{f.shop}</h3>
-          <a href="#catalog">{f.links.catalog}</a>
-          <a href="#calculator">{f.links.calculator}</a>
-          <a href="#cum-functioneaza">{f.links.custom}</a>
+          <a href={`${home}/catalog`}>{f.links.catalog}</a>
+          <a href={`${home}#calculator`}>{f.links.calculator}</a>
+          <a href={`${home}#cum-functioneaza`}>{f.links.custom}</a>
         </div>
         <div>
           <h3>{f.help}</h3>
-          <a href="#intrebari">{f.links.faq}</a>
-          <a href="#intrebari">{f.links.delivery}</a>
-          <a href="#intrebari">{f.links.returns}</a>
+          <a href={`${home}#intrebari`}>{f.links.faq}</a>
+          <a href={`${home}#intrebari`}>{f.links.delivery}</a>
+          <a href={`${home}#intrebari`}>{f.links.returns}</a>
         </div>
         <div>
           <h3>{f.legal}</h3>

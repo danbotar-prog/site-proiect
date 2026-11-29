@@ -73,9 +73,11 @@ Ordinea etapelor e gândită astfel încât fiecare să se sprijine pe cea anter
 
 ## Etapa 7 · Hosting, domeniu, lansare
 - [ ] **(client)** Domeniu: `tekton3d.ro` (prin ROTLD / registrar) și, opțional, `tekton3d.com`
-- [ ] **(client)** Hosting. Variante propuse:
-  - A. **Vercel Pro** (~20 $/lună) + **Neon** PostgreSQL + **Cloudflare R2** media: cel mai simplu, fără administrare de server
-  - B. **VPS Hetzner** (~5–10 €/lună) + Coolify: mai ieftin, necesită puțină administrare
+- [ ] **(client)** Hosting. Variante (prețuri verificate noiembrie 2026, orientative):
+  - A. **Vercel Pro** (20 $/lună, planul gratuit Hobby nu permite uz comercial) + **Neon** PostgreSQL (gratuit la început) + **Cloudflare R2** pentru poze (gratuit până la 10 GB): cel mai simplu, fără administrare de server
+  - B. **Railway** (Hobby 5 $/lună sau Pro 20 $/lună, plătești ce consumi): site + bază de date + spațiu pentru poze într-un singur loc
+  - C. **VPS Hetzner CX23** (~5,5–6 €/lună) + Coolify: cel mai ieftin, control total, necesită puțină administrare
+  - Găzduirea clasică românească (cPanel) nu e potrivită pentru Next.js + Payload
 - [ ] Email profesional (contact@tekton3d.ro)
 - [ ] Copii de siguranță automate pentru bază de date și media
 - [ ] Monitorizare erori și disponibilitate

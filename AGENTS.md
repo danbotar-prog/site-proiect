@@ -63,6 +63,11 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 
 ## 7. Jurnal sesiuni
 
+### 2026-11-29 · Sesiunea 1 (partea 4)
+- Creat mediul cloud personal `site-proiect` (acces suplimentar doar la makerworld.com), la cererea clientului.
+- Rezultat: paginile MakerWorld sunt protejate de Cloudflare (pagină „Just a moment…”, cod 403) și **nu se ocolește** protecția. Lista de modele populare se face manual (clientul sau owner-ul, din browser), iar importul asistat va porni de la linkuri lipite în admin.
+- Prezentate clientului variantele de hosting (vezi `docs/PLAN.md`, Etapa 7). Decizie în așteptare.
+
 ### 2026-11-29 · Sesiunea 1 (partea 3)
 - Etapa 2 pornită: Payload CMS 3.94 integrat (admin în română, temă întunecată), SQLite local / PostgreSQL în producție.
 - Colecții: Produse (ciornă/publicat, galerie, fișier 3D, preț, materiale, sursă și licență), Categorii (53, cu subcategorii, din `docs/CATALOG.md`), Poze și clipuri, Modele 3D, Echipa.

@@ -42,21 +42,117 @@ async function showCart() {
     if (panel.open && title.textContent === 'Coșul meu') body.innerHTML = cartMarkup(products);
   } catch { if (panel.open && title.textContent === 'Coșul meu') body.innerHTML='<p>Catalogul nu s-a încărcat.</p><button class="button light" data-open="cart">Reîncearcă</button>'; }
 }
-function film(link) {
-  const direct = link.dataset.film === 'vaza';
-  const video = document.createElement(direct ? 'video' : 'iframe');
-  if (direct) { video.controls=true; video.autoplay=true; video.playsInline=true; video.poster='/media/film0.webp'; video.src=link.href; }
-  else { video.title='Bambu Lab P1S Combo'; video.allow='autoplay; encrypted-media; picture-in-picture'; video.allowFullscreen=true; video.src='https://www.youtube-nocookie.com/embed/1Thb5LgGxUM?autoplay=1'; }
-  openPanel(direct?'Imprimarea unei vaze':'Bambu Lab P1S Combo',video,true);
-  const external=document.createElement('a'); external.className='filmlink'; external.target='_blank';external.rel='noopener noreferrer';external.href=link.href;external.textContent=direct?'Deschide filmarea originală':'Vezi pe YouTube';body.append(external);
+function setupWorkshop(screen) {
+  const clips = [...document.querySelectorAll('.clip')];
+  const motion = document.querySelector('#motion');
+  const source = document.querySelector('#source');
+  const status = document.querySelector('#video-message');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let loaded = -1;
+  let ready = false;
+  let visible = false;
+  let enabled = !preference.matches;
+  let pending = false;
+  let player;
+
+  function canPlay() { return enabled && visible && !document.hidden && !panel.open; }
+  function setClip(index) {
+    current = index;
+    clips.forEach((clip, i) => clip.setAttribute('aria-pressed',String(i === index)));
+    const {video, start} = clips[current].dataset;
+    source.href = 'https://www.youtube.com/watch?v=' + video + '&t=' + start + 's';
+  }
+  function play() {
+    if (!ready || !canPlay()) return;
+    const {video, start, end} = clips[current].dataset;
+    player.mute();
+    if (current !== loaded) {
+      loaded = current;
+      player.loadVideoById({videoId:video, startSeconds:Number(start), endSeconds:Number(end)});
+    } else {
+      player.playVideo();
+    }
+    motion.textContent = 'Pauză';
+  }
+  function synchronize() {
+    if (canPlay()) {
+      if (ready) play();
+      else loadPlayer();
+    } else {
+      if (ready) player.pauseVideo();
+      motion.textContent = 'Redă prezentarea';
+    }
+  }
+  function manualFallback() {
+    enabled = false;
+    motion.textContent = 'Redă prezentarea';
+    status.textContent = 'Apasă pentru redare sau deschide sursa pe YouTube.';
+  }
+  function loadPlayer() {
+    if (pending) return;
+    pending = true;
+    function create() {
+      player = new YT.Player('studio-player', {
+        host:'https://www.youtube-nocookie.com', width:'100%', height:'100%',
+        videoId:clips[current].dataset.video,
+        playerVars:{ playsinline:1, controls:0, rel:0, mute:1, origin:location.origin,
+          start:Number(clips[current].dataset.start), end:Number(clips[current].dataset.end) },
+        events:{
+          onReady:() => {
+            ready = true;
+            player.getIframe().title = 'Prezentare video cu imprimante Bambu Lab';
+            synchronize();
+          },
+          onStateChange:({data}) => {
+            if (data === YT.PlayerState.ENDED && canPlay()) {
+              setClip((current + 1) % clips.length);
+              play();
+            }
+            if (data === YT.PlayerState.PLAYING) {
+              if (!canPlay()) player.pauseVideo();
+              else status.textContent = '';
+            }
+          },
+          onAutoplayBlocked:manualFallback,
+          onError:() => { loaded = -1; manualFallback(); }
+        }
+      });
+    }
+    if (window.YT?.Player) { create(); return; }
+    window.onYouTubeIframeAPIReady = create;
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.onerror = () => { pending = false; script.remove(); manualFallback(); };
+    document.head.append(script);
+  }
+  clips.forEach((clip,i) => clip.addEventListener('click', () => {
+    setClip(i); loaded = -1; enabled = true; visible = true;
+    synchronize();
+  }));
+  motion.addEventListener('click', () => {
+    enabled = motion.textContent !== 'Pauză';
+    if (enabled) visible = true;
+    synchronize();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .3;
+      synchronize();
+    }, {threshold:[0,.3]}).observe(screen);
+  }
+  document.addEventListener('visibilitychange', synchronize);
+  new MutationObserver(synchronize).observe(panel,{attributes:true,attributeFilter:['open']});
+  preference.addEventListener('change', () => { enabled = !preference.matches; synchronize(); });
 }
+const studioScreen = document.querySelector('.projection');
+if (studioScreen) setupWorkshop(studioScreen);
 panel.addEventListener('close',()=>body.replaceChildren());
 panel.addEventListener('click',e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();}});
 document.querySelector('#close').addEventListener('click',()=>panel.close());
 document.addEventListener('click',e=>{
   const item=e.target.closest('button,a');
   if(!item)return;
-  if(item.dataset.film){e.preventDefault();film(item);return;}
   if(item.dataset.add){const id=item.dataset.add;cart[id]=Math.min(99,(cart[id]||0)+1);store();message('Produs adăugat în coș');return;}
   if(item.dataset.plus||item.dataset.minus){
     const id=item.dataset.plus||item.dataset.minus;

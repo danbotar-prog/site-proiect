@@ -1,10 +1,10 @@
 # Context · 28 noiembrie 2026
 
-După resetarea reversibilă, proprietarul a solicitat o primă pagină comercială, inspirată de navigarea și produsele de pe 3dprintromania.ro și de secțiunea de magazin de pe 3dprintmania.ro. Direcția vizuală propusă folosește numele provizoriu Stratlab, portocaliu, grafit, un fundal deschis și imagini de produs cu texturi de filament.
+După resetarea reversibilă, proprietarul a solicitat o primă pagină comercială, inspirată de navigarea și produsele de pe 3dprintromania.ro și de secțiunea de magazin de pe 3dprintmania.ro. Direcția vizuală propusă folosește numele provizoriu Stratlab, o fotografie de colecție pe fundal albastru cobalt, accente portocalii și titluri cu caractere cursive.
 
 ## Ce funcționează
 
-Prima pagină, magazinul, căutarea, patru categorii, paginile demonstrative de produs, coșul local și harta site-ului. Zona Din atelier include un clip Bambu Lab despre duze și o prezentare P1S Combo. Secțiunea de cont folosește identitatea găzduită ChatGPT. Utilizatorul autentificat își poate vedea adresa și se poate deconecta. Crearea identității se face la furnizor. Magazinul privat permite accesul proprietarului. Nu există încasări sau comenzi reale.
+Prima pagină, magazinul, căutarea, patru categorii, paginile demonstrative de produs, coșul local și harta site-ului. Zona Din atelier redă cele două fragmente indicate de proprietar. Secțiunea de cont folosește identitatea găzduită ChatGPT. Utilizatorul autentificat își poate vedea adresa și se poate deconecta. Crearea identității se face la furnizor. Magazinul privat permite accesul proprietarului. Nu există încasări sau comenzi reale.
 
 Paginile au titluri, descrieri, URL-uri canonice, texte alternative, HTML redat pe server și sitemap.xml. Versiunea privată folosește noindex și robots.txt cu Disallow. Înainte de indexare stabilește domeniul, catalogul definitiv și accesul public, apoi actualizează regulile de indexare.
 
@@ -24,7 +24,11 @@ Confirmă brandul și selecția de modele. Pentru fiecare produs MakerWorld veri
 
 Pentru administrare extinde fiecare produs cu variante, galerie foto, greutate, timp de print și cost pe material. Urmează aprobarea prețurilor și a livrării, administrarea catalogului, configurarea plăților și notificarea comenzilor pe telefon. Migrațiile istorice sunt păstrate pentru continuitate. Coșul de demonstrație nu creează înregistrări de comandă.
 
-Surse video și imagini de atelier:
-- Bambu Lab, comparație duze în timpul imprimării: https://cdn.shopify.com/videos/c/o/v/f23a1768cf604fd18477339abb1781d9.mp4
-- Bambu Lab, prezentare și instalare P1S Combo: https://www.youtube.com/watch?v=1Thb5LgGxUM
-- Fotografie de produs pentru a doua copertă: https://cdn.shopify.com/s/files/1/0611/4036/9460/files/Group_47495.png?v=1689144202
+## Actualizare vizuală · 29 noiembrie 2026
+
+Pagina de intrare folosește o nouă imagine panoramică și un decupaj pentru telefon. Structura magazinului se păstrează.
+
+Secțiunea Din atelier încarcă playerul YouTube când devine vizibil și alternează în buclă fragmentele de mai jos. Redarea este fără sunet, cu pauză la ieșirea din cadru sau la schimbarea filei. Vizitatorul are comenzi pentru pauză, selecție și acces la sursă. Preferința de mișcare redusă lasă pornirea la alegerea vizitatorului.
+
+- 0:00–0:10 · Gray Scalp Miniatures, Bambu Lab P1S Vs P2S · https://www.youtube.com/watch?v=vMUpxBR5drk
+- 1:21–1:24 · Bambu Lab P3C · https://www.youtube.com/watch?v=cOQaOv190UA&t=81s

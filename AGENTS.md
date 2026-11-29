@@ -69,3 +69,4 @@ npm run start      # rulează build-ul de producție
 - Clientul a cerut un proiect complet curat: tot ce ținea de un prototip anterior a fost șters, iar istoricul Git pornește de la zero pe ramura `tekton-3d`. **Nu se unește nimic cu `main`** (acolo e proiectul vechi). Nu se refolosește nimic din proiectul vechi.
 - Categorii stabilite de owner, inspirate din MakerWorld (Bambu Lab): 9 categorii principale cu subcategorii (`docs/CATALOG.md`).
 - Localitatea atelierului: **nestabilită**; pe site apare doar „România”.
+- Previzualizare a primei pagini publicată ca Artifact privat pe claude.ai (https://claude.ai/artifact/AePUBf8YGL7mx59r5FhQch). E o copie statică, generată din export: la schimbări în cod trebuie regenerată. Site-ul real nu are încă hosting (Etapa 7).

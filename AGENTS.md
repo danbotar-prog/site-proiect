@@ -58,7 +58,7 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 ## 6. Stare curentă
 
 - **Etapa:** 2 · Back-end și catalog, în lucru (vezi `docs/PLAN.md`).
-- **Online (Railway), în TESTARE, cu parolă:** https://tekton-3d-production.up.railway.app (admin: `/admin`). Fiecare push pe ramura `tekton-3d` publică automat o versiune nouă.
+- **Online (Railway), în TESTARE, cu parolă:** https://tekton-3d-production.up.railway.app (admin: `/admin`). **Publicarea automată la push NU e activă** (contul GitHub al clientului nu e conectat în Railway): după push, owner-ul rulează `scripts/railway-deploy.sh`.
 - **Funcționează:** pagina principală în română (`/ro`) și engleză (`/en`), design întunecat, „Cubul Tekton” 3D în hero (`src/lib/tektonScene.ts`), secțiuni de funnel.
 - **Categorii:** cele 9 categorii finale din `docs/CATALOG.md` apar pe prima pagină.
 - **Produse:** 39 de modele MakerWorld cu date complete (autor, licență, descriere RO/EN, timp, greutate). **Doar 2 se pot vinde** (Ladă pentru baterii · CC0, Triunghiul lui Penrose · CC BY) și sunt publice; celelalte 37 sunt ciorne (licență standard / exclusivă / NC). Prețuri calculate automat din Setări preț; fără poze încă.
@@ -69,6 +69,11 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **De la client:** date firmă (CUI, adresă, telefon, email), localitatea atelierului, imprimantele folosite, primele produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
 
 ## 7. Jurnal sesiuni
+
+### 2026-12-01 · Sesiunea 1 (partea 18)
+- Modul test e live: fără parolă → 401, cu parolă → site complet, 39 de produse publice, `/health` liber. Parola de test a fost dată clientului în chat (nu se notează aici).
+- Publicarea automată la push nu se poate activa: Railway cere ca un membru al workspace-ului să aibă contul GitHub conectat cu acces la repository. Soluție: `scripts/railway-deploy.sh` (API Railway) după fiecare push.
+- Poze de test: `src/seed/makerworld-images.ts` rulează la pornire (doar `TEST_MODE=1`) și descarcă pozele din `src/seed/makerworld-images.json`; linkurile se adună cu promptul 2 din `docs/PROMPT-CLAUDE-CHROME.md`. Testat local.
 
 ### 2026-12-01 · Sesiunea 1 (partea 17)
 - **Decizie client: site-ul e în TESTARE.** Modelele MakerWorld (cu poze și date preluate) sunt doar conținut de test, ca să se vadă și să se testeze site-ul; vor fi înlocuite cu modele proprii / licențiate înainte de lansare. Site-ul nu vinde și nu e public.

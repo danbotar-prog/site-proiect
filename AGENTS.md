@@ -61,7 +61,7 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **Online (Railway), în TESTARE, cu parolă:** https://tekton-3d-production.up.railway.app (admin: `/admin`). **Publicarea automată la push NU e activă** (contul GitHub al clientului nu e conectat în Railway): după push, owner-ul rulează `scripts/railway-deploy.sh`.
 - **Funcționează:** pagina principală în română (`/ro`) și engleză (`/en`), design întunecat, „Cubul Tekton” 3D în hero (`src/lib/tektonScene.ts`), secțiuni de funnel.
 - **Categorii:** cele 9 categorii finale din `docs/CATALOG.md` apar pe prima pagină.
-- **Produse:** 39 de modele MakerWorld cu date complete (autor, licență, descriere RO/EN, timp, greutate). **Doar 2 se pot vinde** (Ladă pentru baterii · CC0, Triunghiul lui Penrose · CC BY) și sunt publice; celelalte 37 sunt ciorne (licență standard / exclusivă / NC). Prețuri calculate automat din Setări preț; fără poze încă.
+- **Produse:** 39 de modele MakerWorld cu date complete (autor, licență, descriere RO/EN, timp, greutate). **Doar 2 se pot vinde** (Ladă pentru baterii · CC0, Triunghiul lui Penrose · CC BY) și sunt publice; celelalte 37 sunt ciorne (licență standard / exclusivă / NC). Prețuri calculate automat din Setări preț. **În modul test toate 39 sunt publice, cu poze preluate** (de înlocuit înainte de lansare).
 - **Încă demonstrativ:** exemplul de calculator; produsele demonstrative din `src/content/` apar doar dacă nu există produse recomandate în baza de date.
 - **Back-end:** Payload CMS la `/admin` (în română): Produse, Categorii, Poze și clipuri, Modele 3D, Echipa. Paginile `/catalog`, `/catalog/[categorie]`, `/produs/[slug]` citesc din baza de date.
 - **Import:** admin → Catalog → Import din linkuri: linkuri MakerWorld/Printables/Thingiverse → produse-ciornă în categoria aleasă.
@@ -69,6 +69,10 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **De la client:** date firmă (CUI, adresă, telefon, email), localitatea atelierului, imprimantele folosite, primele produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
 
 ## 7. Jurnal sesiuni
+
+### 2026-12-01 · Sesiunea 1 (partea 19)
+- Clientul a adunat cu Claude in Chrome linkurile pozelor (116, de pe makerworld.bblmw.com) → `src/seed/makerworld-images.json` (GIF-urile puse la final). Serverul Railway le-a descărcat la pornire: **toate cele 39 de produse au poze** (111). CDN-ul trimite unele poze ca `application/octet-stream`; tipul se recunoaște din primii octeți.
+- Site-ul de test e complet: catalog cu poze, prețuri, descrieri, autorul original pe fiecare produs, banda „Site în testare”, acces cu parolă.
 
 ### 2026-12-01 · Sesiunea 1 (partea 18)
 - Modul test e live: fără parolă → 401, cu parolă → site complet, 39 de produse publice, `/health` liber. Parola de test a fost dată clientului în chat (nu se notează aici).

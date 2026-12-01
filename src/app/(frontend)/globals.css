@@ -2006,3 +2006,9 @@ p {
     grid-template-columns: 1fr;
   }
 }
+
+.attribution.own-design {
+  color: var(--blue-glow);
+  border-color: rgba(111, 177, 255, 0.25);
+  background: var(--blue-soft);
+}

@@ -57,3 +57,16 @@ Cum se face, legal:
 4. Fișierul 3D se descarcă de clientul însuși din contul lui MakerWorld (descărcarea cere autentificare) și se încarcă la produs.
 5. Pozele: se folosesc **poze proprii** ale piesei imprimate. Pozele autorului nu se copiază pe site fără acordul lui.
 6. Pe pagina produsului apare automat mențiunea „Model 3D de [autor] · Licență · link”, obligatorie pentru licențele CC BY.
+
+## Redesign Tekton (decizie 2026-12-01)
+
+Clientul reface fiecare model preluat ca **design propriu**, iar produsele se publică pe măsură ce redesignul e gata.
+
+În admin, la fiecare produs, câmpul **„Redesign Tekton”**: *Nu (model preluat)* → *De refăcut* → *În lucru* → *Gata · design propriu*.
+- La „Gata”, produsul devine design propriu: se poate publica, pe site apare eticheta „Design Tekton 3D”, iar linkul spre modelul original rămâne doar intern.
+- Modelele importate fără licență de vânzare pornesc automat ca „De refăcut”.
+
+Ce înseamnă „design propriu” (de respectat la fiecare redesign):
+- **Nu:** editarea fișierului autorului (scalare, găuri, alt logo, mici modificări) e un *remix*, iar licența standard MakerWorld interzice vânzarea lui.
+- **Da:** model desenat de la zero în CAD (Fusion 360, Onshape etc.). Ideea și funcția unui obiect util nu sunt protejate; forma concretă desenată de autor este.
+- **Atenție la obiectele artistice** (dragon, șarpe, sculpturi, vaze decorative): forma este opera; redesignul trebuie să arate clar diferit.

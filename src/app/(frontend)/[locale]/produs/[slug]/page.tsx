@@ -42,7 +42,8 @@ export default async function ProductPage({ params }: Props) {
 
   const related = category ? await getProducts(locale, { categoryIds: [category.id], limit: 4, excludeId: product.id }) : [];
   const src = product.source;
-  const showSource = src && src.type && src.type !== 'tekton' && src.url;
+  const ownDesign = !src?.type || src.type === 'tekton' || product.redesign === 'done';
+  const showSource = !ownDesign && src?.url;
   const price = product.salePrice ?? product.price;
 
   return (
@@ -127,10 +128,11 @@ export default async function ProductPage({ params }: Props) {
               </button>
               <p className="muted small center-text">{t.cartSoon}</p>
 
+              {ownDesign && <p className="attribution own-design">{t.ownDesign}</p>}
               {showSource && (
                 <p className="attribution">
-                  {t.modelBy} <b>{src.author}</b> · {t.license}: {LICENSE_LABELS[src.license ?? 'other'] ?? '—'} ·{' '}
-                  <a href={src.url!} target="_blank" rel="noopener noreferrer">
+                  {t.modelBy} <b>{src?.author}</b> · {t.license}: {LICENSE_LABELS[src?.license ?? 'other'] ?? '—'} ·{' '}
+                  <a href={src?.url ?? '#'} target="_blank" rel="noopener noreferrer">
                     {t.source}
                   </a>
                 </p>

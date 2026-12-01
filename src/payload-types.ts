@@ -178,9 +178,13 @@ export interface Product {
   category: number | Category;
   sku?: string | null;
   /**
+   * "Done" = redrawn from scratch by Tekton 3D; becomes an own design.
+   */
+  redesign?: ('none' | 'todo' | 'wip' | 'done') | null;
+  /**
    * Computed automatically.
    */
-  licenseStatus?: ('own' | 'ok' | 'missing') | null;
+  licenseStatus?: ('own' | 'ok' | 'missing' | 'redesign') | null;
   featured?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -444,6 +448,7 @@ export interface ProductsSelect<T extends boolean = true> {
   slug?: T;
   category?: T;
   sku?: T;
+  redesign?: T;
   licenseStatus?: T;
   featured?: T;
   updatedAt?: T;

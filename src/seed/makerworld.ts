@@ -70,6 +70,7 @@ for (const [slug, entries] of Object.entries(data)) {
         slug: parsed.slug,
         category: cat.docs[0].id,
         featured: Boolean(e.featured),
+        redesign: SELLABLE.includes(license) ? 'none' : 'todo',
         _status: status,
         source: { type: 'makerworld', url: parsed.url, license, commercialLicense: false, licenseNotes, author: AUTHOR },
       } as never,

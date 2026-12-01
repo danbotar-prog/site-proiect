@@ -174,6 +174,7 @@ export const ro = {
     addToCart: 'Adaugă în coș',
     cartSoon: 'Coșul și plata vin în curând',
     modelBy: 'Model 3D de',
+    ownDesign: 'Design Tekton 3D · proiectat și produs în atelierul nostru',
     license: 'Licență',
     source: 'Vezi modelul original',
     related: 'Din aceeași categorie',

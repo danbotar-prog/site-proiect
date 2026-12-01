@@ -36,6 +36,7 @@ export type ProductDoc = {
   productionDays?: number | null;
   category?: CategoryDoc | number | string | null;
   source?: { type?: string | null; url?: string | null; author?: string | null; license?: string | null } | null;
+  redesign?: string | null;
 };
 
 export const LICENSE_LABELS: Record<string, string> = {

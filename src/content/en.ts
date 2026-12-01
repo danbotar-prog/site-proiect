@@ -174,6 +174,7 @@ export const en: Dictionary = {
     addToCart: 'Add to cart',
     cartSoon: 'Cart and checkout coming soon',
     modelBy: '3D model by',
+    ownDesign: 'Tekton 3D design · designed and made in our workshop',
     license: 'License',
     source: 'View the original model',
     related: 'From the same category',

@@ -14,7 +14,7 @@ export const Products: CollectionConfig = {
   admin: {
     group: { ro: 'Catalog', en: 'Catalog' },
     useAsTitle: 'title',
-    defaultColumns: ['title', 'category', 'licenseStatus', 'price', '_status'],
+    defaultColumns: ['title', 'category', 'licenseStatus', 'redesign', 'price', '_status'],
     listSearchableFields: ['title', 'sku'],
   },
   versions: { drafts: true },
@@ -144,6 +144,25 @@ export const Products: CollectionConfig = {
     { name: 'category', type: 'relationship', relationTo: 'categories', required: true, label: { ro: 'Categorie', en: 'Category' }, admin: { position: 'sidebar' } },
     { name: 'sku', type: 'text', label: { ro: 'Cod produs (SKU)', en: 'SKU' }, admin: { position: 'sidebar' } },
     {
+      name: 'redesign',
+      type: 'select',
+      defaultValue: 'none',
+      label: { ro: 'Redesign Tekton', en: 'Tekton redesign' },
+      admin: {
+        position: 'sidebar',
+        description: {
+          ro: '„Gata” = modelul a fost desenat de la zero de Tekton 3D (nu editat din fișierul autorului). Produsul devine design propriu și se poate publica; linkul spre modelul original rămâne doar intern.',
+          en: '"Done" = redrawn from scratch by Tekton 3D; becomes an own design.',
+        },
+      },
+      options: [
+        { label: { ro: 'Nu (model preluat)', en: 'No (third-party model)' }, value: 'none' },
+        { label: { ro: 'De refăcut', en: 'To redesign' }, value: 'todo' },
+        { label: { ro: 'În lucru', en: 'In progress' }, value: 'wip' },
+        { label: { ro: 'Gata · design propriu', en: 'Done · own design' }, value: 'done' },
+      ],
+    },
+    {
       name: 'licenseStatus',
       type: 'select',
       label: { ro: 'Licență', en: 'License' },
@@ -152,6 +171,7 @@ export const Products: CollectionConfig = {
         { label: { ro: 'Design propriu', en: 'Own design' }, value: 'own' },
         { label: { ro: 'OK pentru vânzare', en: 'OK to sell' }, value: 'ok' },
         { label: { ro: 'Lipsește licența comercială', en: 'Commercial license missing' }, value: 'missing' },
+        { label: { ro: 'Redesign în lucru', en: 'Redesign in progress' }, value: 'redesign' },
       ],
     },
     { name: 'featured', type: 'checkbox', label: { ro: 'Recomandat pe prima pagină', en: 'Featured on homepage' }, admin: { position: 'sidebar' } },
@@ -160,13 +180,15 @@ export const Products: CollectionConfig = {
     beforeChange: [
       ({ data }) => {
         const src = data.source ?? {};
-        data.licenseStatus =
-          !src.type || src.type === 'tekton' ? 'own' : COMMERCIAL_LICENSES.includes(src.license) || src.commercialLicense === true ? 'ok' : 'missing';
-        if (data._status === 'published' && src.type && src.type !== 'tekton') {
+        // Un redesign terminat (desenat de la zero de Tekton 3D) e design propriu.
+        const own = !src.type || src.type === 'tekton' || data.redesign === 'done';
+        const sellable = COMMERCIAL_LICENSES.includes(src.license) || src.commercialLicense === true;
+        data.licenseStatus = own ? 'own' : sellable ? 'ok' : data.redesign === 'todo' || data.redesign === 'wip' ? 'redesign' : 'missing';
+        if (data._status === 'published' && !own) {
           const allowed = COMMERCIAL_LICENSES.includes(src.license) || src.commercialLicense === true;
           if (!allowed) {
             throw new APIError(
-              'Produsul nu poate fi publicat: licența modelului nu permite vânzarea. Cumpără o licență comercială de la autor și bifează căsuța din tabul „Sursă și licență”, sau salvează produsul ca ciornă.',
+              'Produsul nu poate fi publicat: licența modelului nu permite vânzarea. Variante: (1) terminați redesignul propriu și alegeți „Redesign Tekton: Gata”, (2) cumpărați licența comercială și bifați căsuța din tabul „Sursă și licență”, sau (3) salvați produsul ca ciornă.',
               400,
               undefined,
               true,

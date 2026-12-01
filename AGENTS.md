@@ -69,6 +69,10 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 
 ## 7. Jurnal sesiuni
 
+### 2026-12-01 · Sesiunea 1 (partea 11)
+- **Decizie client:** fiecare model preluat se reface ca design propriu, apoi se publică. Adăugat câmpul `redesign` la produse (*De refăcut / În lucru / Gata · design propriu*), coloană în admin; „Gata” = design propriu → se poate publica, pe site apare „Design Tekton 3D” fără atribuire. Regulile despre ce înseamnă design propriu sunt în `docs/CATALOG.md`.
+- Cele 37 de modele fără licență de vânzare pornesc ca „De refăcut”. Testat: „În lucru” blochează publicarea, „Gata” o permite.
+
 ### 2026-12-01 · Sesiunea 1 (partea 10)
 - Clientul a extras cu Claude in Chrome datele celor 39 de modele. **Licențele reale:** 31 Standard Digital File License, 3 MakerWorld Exclusive, 3 CC BY-NC(-SA/-ND), 1 CC BY, 1 CC0. Declarația anterioară „toate CC0” era greșită.
 - Datele (fără textele originale ale autorilor; descrieri scrise de owner în RO și EN) sunt în `src/seed/makerworld-data.json`; licențele reale sunt și în `makerworld-start.json`, iar `seed:makerworld` publică doar modelele vânzabile. Testat de la zero: seed → seed:makerworld (PUBLISH=1) → seed:makerworld-data = 2 produse publice.

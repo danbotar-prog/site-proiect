@@ -66,12 +66,13 @@ export async function getCategory(locale: Locale, slug: string) {
   return { category, subcategories: subs.docs as unknown as CategoryDoc[] };
 }
 
-export async function getProducts(locale: Locale, opts: { categoryIds?: (number | string)[]; q?: string; limit?: number; excludeId?: number | string } = {}) {
+export async function getProducts(locale: Locale, opts: { categoryIds?: (number | string)[]; q?: string; limit?: number; excludeId?: number | string; featured?: boolean } = {}) {
   const payload = await db();
   const and: Where[] = [{ _status: { equals: 'published' } }];
   if (opts.categoryIds?.length) and.push({ category: { in: opts.categoryIds } });
   if (opts.q) and.push({ or: [{ title: { like: opts.q } }, { summary: { like: opts.q } }, { sku: { like: opts.q } }] });
   if (opts.excludeId) and.push({ id: { not_equals: opts.excludeId } });
+  if (opts.featured) and.push({ featured: { equals: true } });
   const res = await payload.find({ collection: 'products', where: { and }, sort: '-createdAt', limit: opts.limit ?? 60, locale, depth: 1, overrideAccess: false });
   return res.docs as unknown as ProductDoc[];
 }

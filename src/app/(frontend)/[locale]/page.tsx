@@ -2,16 +2,23 @@ import { notFound } from 'next/navigation';
 import { CalculatorPreview } from '@/components/CalculatorPreview';
 import { HeroScene } from '@/components/HeroScene';
 import { Icon, type IconName } from '@/components/Icons';
+import { ProductCard } from '@/components/ProductCard';
+import { getProducts } from '@/lib/catalog';
 import { getDictionary, isLocale } from '@/lib/i18n';
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <span className="eyebrow">{children}</span>;
 }
 
+// Produsele recomandate vin din baza de date, deci pagina se generează la fiecare cerere.
+export const dynamic = 'force-dynamic';
+
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const d = getDictionary(locale);
+  // Produsele bifate „Recomandat pe prima pagină” în admin; dacă nu există, rămân exemplele demonstrative.
+  const featured = await getProducts(locale, { featured: true, limit: 4 }).catch(() => []);
   const trustIcons: IconName[] = ['target', 'truck', 'lock'];
   const whyIcons: IconName[] = ['target', 'palette', 'bolt', 'shield'];
 
@@ -107,32 +114,44 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Eyebrow>{d.featured.eyebrow}</Eyebrow>
               <h2>{d.featured.title}</h2>
             </div>
-            <span className="demo-badge">{d.featured.note}</span>
+            {featured.length > 0 ? (
+              <a className="text-link" href={`/${locale}/catalog`}>
+                {d.categories.all}
+                <Icon name="arrow" size={16} />
+              </a>
+            ) : (
+              <span className="demo-badge">{d.featured.note}</span>
+            )}
           </div>
-          <div className="product-grid">
-            {d.featured.items.map((p, i) => (
-              <article key={p.name} className="product-card" data-reveal style={{ '--i': i } as React.CSSProperties}>
-                <div className="product-media">
-                  <span className="product-shape">
-                    <Icon name={p.shape as IconName} size={64} />
-                  </span>
-                  <span className="product-material">{p.material}</span>
-                </div>
-                <div className="product-body">
-                  <span className="product-cat">{p.category}</span>
-                  <h3>{p.name}</h3>
-                  <div className="product-foot">
-                    <span className="price">
-                      <small>{d.featured.from}</small> {p.price} {d.featured.currency}
+          {featured.length > 0 ? (
+            <div className="product-grid">
+              {featured.map((p, i) => (
+                <ProductCard key={p.id} product={p} locale={locale} dict={d} index={i} />
+              ))}
+            </div>
+          ) : (
+            <div className="product-grid">
+              {d.featured.items.map((p, i) => (
+                <article key={p.name} className="product-card" data-reveal style={{ '--i': i } as React.CSSProperties}>
+                  <div className="product-media">
+                    <span className="product-shape">
+                      <Icon name={p.shape as IconName} size={64} />
                     </span>
-                    <button type="button" className="add-btn" aria-label={`${d.featured.add}: ${p.name}`}>
-                      <Icon name="plus" size={18} />
-                    </button>
+                    <span className="product-material">{p.material}</span>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                  <div className="product-body">
+                    <span className="product-cat">{p.category}</span>
+                    <h3>{p.name}</h3>
+                    <div className="product-foot">
+                      <span className="price">
+                        <small>{d.featured.from}</small> {p.price} {d.featured.currency}
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

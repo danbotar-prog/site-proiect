@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Dictionary, Locale } from '@/lib/i18n';
 import { mediaUrl, type ProductDoc } from '@/lib/catalog';
-import { Icon } from './Icons';
+import { Icon, type IconName } from './Icons';
 
 export function ProductCard({ product, locale, dict, index = 0 }: { product: ProductDoc; locale: Locale; dict: Dictionary; index?: number }) {
   const t = dict.catalog;
@@ -17,7 +17,7 @@ export function ProductCard({ product, locale, dict, index = 0 }: { product: Pro
             <img src={img} alt={product.title} loading="lazy" className="product-img" />
           ) : (
             <span className="product-shape">
-              <Icon name="cube" size={64} />
+              <Icon name={((category?.icon || (typeof category?.parent === 'object' && category?.parent?.icon)) as IconName) || 'cube'} size={64} />
             </span>
           )}
           {product.materials?.[0] && <span className="product-material">{product.materials[0]}</span>}

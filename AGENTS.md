@@ -47,7 +47,7 @@ npm run dev        # server local: http://localhost:3000 (redirecționează la /
 npm run build      # build de producție (verificare obligatorie înainte de commit)
 npm run start      # rulează build-ul de producție
 npm run seed       # încarcă / actualizează categoriile din docs/CATALOG.md în baza de date
-npm run seed:makerworld  # importă modelele din src/seed/makerworld-start.json ca produse-ciornă
+npm run seed:makerworld  # importă modelele din src/seed/makerworld-start.json (PUBLISH=1 le și publică)
 ```
 
 Prima pornire locală: copiază `.env.example` în `.env`, completează `PAYLOAD_SECRET`, rulează `npm run seed`,
@@ -58,13 +58,21 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **Etapa:** 2 · Back-end și catalog, în lucru (vezi `docs/PLAN.md`).
 - **Funcționează:** pagina principală în română (`/ro`) și engleză (`/en`), design întunecat, „Cubul Tekton” 3D în hero (`src/lib/tektonScene.ts`), secțiuni de funnel.
 - **Categorii:** cele 9 categorii finale din `docs/CATALOG.md` apar pe prima pagină.
-- **Încă demonstrativ:** produsele recomandate și exemplul de calculator sunt date de prezentare din `src/content/`.
+- **Produse:** 39 de modele MakerWorld (licență CC0 declarată de client), publicate local; 4 bifate „Recomandat”, afișate pe prima pagină. Fără poze și fără prețuri încă („Preț la cerere”).
+- **Încă demonstrativ:** exemplul de calculator; produsele demonstrative din `src/content/` apar doar dacă nu există produse recomandate în baza de date.
 - **Back-end:** Payload CMS la `/admin` (în română): Produse, Categorii, Poze și clipuri, Modele 3D, Echipa. Paginile `/catalog`, `/catalog/[categorie]`, `/produs/[slug]` citesc din baza de date.
 - **Import:** admin → Catalog → Import din linkuri: linkuri MakerWorld/Printables/Thingiverse → produse-ciornă în categoria aleasă.
 - **Urmează:** linkurile reale de la client (pagina-listă online, vezi jurnalul), punerea online pe Railway, calculatorul de preț (Etapa 3).
 - **De la client:** date firmă (CUI, adresă, telefon, email), localitatea atelierului, imprimantele folosite, primele produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
 
 ## 7. Jurnal sesiuni
+
+### 2026-12-01 · Sesiunea 1 (partea 8)
+- Clientul: globul Death Star scos; „toate sunt free, am făcut filtru”. În istoricul lui apare filtrul MakerWorld `licenses=CC0`, deci modelele sunt marcate **CC0, declarat de client** (notă la fiecare produs; de confirmat înainte de lansare).
+- `seed:makerworld` acceptă `PUBLISH=1`, actualizează licența la modelele existente și șterge doar modelele din `_removed` (nu mai șterge nimic altceva).
+- Prima pagină: „Selecția atelierului” afișează produsele bifate „Recomandat pe prima pagină” (pagina devine dinamică).
+- Cardurile fără poză arată iconița categoriei.
+- Lipsesc: poze, prețuri, autorii reali ai modelelor (se completează în admin).
 
 ### 2026-12-01 · Sesiunea 1 (partea 7)
 - Extensia Claude in Chrome nu a putut transmite filele către această sesiune (sesiunea rulează în cloud). Clientul a copiat adresele din marcajele Chrome și le-a lipit în chat.

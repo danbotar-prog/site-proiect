@@ -47,6 +47,7 @@ npm run dev        # server local: http://localhost:3000 (redirecționează la /
 npm run build      # build de producție (verificare obligatorie înainte de commit)
 npm run start      # rulează build-ul de producție
 npm run seed       # încarcă / actualizează categoriile din docs/CATALOG.md în baza de date
+npm run seed:makerworld  # importă modelele din src/seed/makerworld-start.json ca produse-ciornă
 ```
 
 Prima pornire locală: copiază `.env.example` în `.env`, completează `PAYLOAD_SECRET`, rulează `npm run seed`,
@@ -64,6 +65,12 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **De la client:** date firmă (CUI, adresă, telefon, email), localitatea atelierului, imprimantele folosite, primele produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
 
 ## 7. Jurnal sesiuni
+
+### 2026-12-01 · Sesiunea 1 (partea 7)
+- Extensia Claude in Chrome nu a putut transmite filele către această sesiune (sesiunea rulează în cloud). Clientul a copiat adresele din marcajele Chrome și le-a lipit în chat.
+- **40 de modele MakerWorld** împărțite de owner pe cele 9 categorii, cu nume în română și engleză: `src/seed/makerworld-start.json`. Import ca ciorne cu `npm run seed:makerworld` (testat: 40 create, a doua rulare nu dublează). Aceleași linkuri sunt și în lista online.
+- Probleme de marcă semnalate în note: glob „Death Star” (Star Wars), joc „Don't Break the Ice” (Hasbro), „NASA”. Redenumite; globul Death Star nu se vinde fără licența mărcii.
+- Lipsesc licențele: toate pornesc ca „standard MakerWorld” (nu se pot publica) până le verifică clientul.
 
 ### 2026-12-01 · Sesiunea 1 (partea 6)
 - **Decizie client: hosting pe Railway, planul Hobby (~5 $/lună).** Urmează: clientul își face cont Railway și îl leagă de GitHub; owner-ul configurează PostgreSQL, migrațiile și publicarea.

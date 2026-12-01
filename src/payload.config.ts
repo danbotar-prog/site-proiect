@@ -13,6 +13,7 @@ import { ModelImports } from './collections/ModelImports';
 import { Models3D } from './collections/Models3D';
 import { Products } from './collections/Products';
 import { Users } from './collections/Users';
+import { PricingSettings } from './globals/PricingSettings';
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -34,6 +35,7 @@ export default buildConfig({
     },
   },
   collections: [Products, ModelImports, Categories, Media, Models3D, Users],
+  globals: [PricingSettings],
   editor: lexicalEditor(),
   i18n: { supportedLanguages: { ro, en }, fallbackLanguage: 'ro' },
   localization: {

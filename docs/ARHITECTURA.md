@@ -56,6 +56,16 @@ docs/                        # documentația proiectului
 - **Clienți** (Etapa 4), **Comenzi**, **Coșuri**, **Coduri de reducere** (Etapa 5).
 - **Setări calculator** (Etapa 3, global): tarife și parametri.
 
+## Prețul produselor (activ din 2026-12-01)
+
+Admin → Setări → **Setări preț** (`src/globals/PricingSettings.ts`). Valorile clientului: filament 200 lei/kg, 20 lei/oră, profit 15%, TVA 21%.
+
+```
+preț = ceil((grame × lei/kg ÷ 1000 + ore × lei/oră + cost fix) × (1 + profit%) × (1 + TVA%)), cel puțin prețul minim
+```
+
+Se aplică produselor cu „Preț calculat automat” bifat (implicit) care au greutate și timp de imprimare. Salvarea setărilor recalculează toate produsele.
+
 ## Calculator de preț (Etapa 3)
 
 ```

@@ -95,8 +95,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('ro' | 'en') | ('ro' | 'en')[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'pricing-settings': PricingSetting;
+  };
+  globalsSelect: {
+    'pricing-settings': PricingSettingsSelect<false> | PricingSettingsSelect<true>;
+  };
   locale: 'ro' | 'en';
   widgets: {
     collections: CollectionsWidget;
@@ -153,8 +157,12 @@ export interface Product {
    */
   gallery?: (number | Media)[] | null;
   model3d?: (number | null) | Models3D;
+  /**
+   * Computed automatically when “Automatic price” is on.
+   */
   price?: number | null;
   salePrice?: number | null;
+  autoPrice?: boolean | null;
   materials?: ('PLA' | 'PLA Silk' | 'PETG' | 'ABS' | 'ASA' | 'TPU')[] | null;
   colors?: string | null;
   weightGrams?: number | null;
@@ -427,6 +435,7 @@ export interface ProductsSelect<T extends boolean = true> {
   model3d?: T;
   price?: T;
   salePrice?: T;
+  autoPrice?: T;
   materials?: T;
   colors?: T;
   weightGrams?: T;
@@ -619,6 +628,39 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing-settings".
+ */
+export interface PricingSetting {
+  id: number;
+  filamentPerKg: number;
+  hourRate: number;
+  marginPercent: number;
+  vatPercent: number;
+  /**
+   * Optional: packaging, cleaning.
+   */
+  extraPerProduct?: number | null;
+  minPrice?: number | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing-settings_select".
+ */
+export interface PricingSettingsSelect<T extends boolean = true> {
+  filamentPerKg?: T;
+  hourRate?: T;
+  marginPercent?: T;
+  vatPercent?: T;
+  extraPerProduct?: T;
+  minPrice?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -60,7 +60,7 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **Etapa:** 2 · Back-end și catalog, în lucru (vezi `docs/PLAN.md`).
 - **Funcționează:** pagina principală în română (`/ro`) și engleză (`/en`), design întunecat, „Cubul Tekton” 3D în hero (`src/lib/tektonScene.ts`), secțiuni de funnel.
 - **Categorii:** cele 9 categorii finale din `docs/CATALOG.md` apar pe prima pagină.
-- **Produse:** 39 de modele MakerWorld cu date complete (autor, licență, descriere RO/EN, timp, greutate). **Doar 2 se pot vinde** (Ladă pentru baterii · CC0, Triunghiul lui Penrose · CC BY) și sunt publice; celelalte 37 sunt ciorne (licență standard / exclusivă / NC). Fără poze și fără prețuri încă („Preț la cerere”).
+- **Produse:** 39 de modele MakerWorld cu date complete (autor, licență, descriere RO/EN, timp, greutate). **Doar 2 se pot vinde** (Ladă pentru baterii · CC0, Triunghiul lui Penrose · CC BY) și sunt publice; celelalte 37 sunt ciorne (licență standard / exclusivă / NC). Prețuri calculate automat din Setări preț; fără poze încă.
 - **Încă demonstrativ:** exemplul de calculator; produsele demonstrative din `src/content/` apar doar dacă nu există produse recomandate în baza de date.
 - **Back-end:** Payload CMS la `/admin` (în română): Produse, Categorii, Poze și clipuri, Modele 3D, Echipa. Paginile `/catalog`, `/catalog/[categorie]`, `/produs/[slug]` citesc din baza de date.
 - **Import:** admin → Catalog → Import din linkuri: linkuri MakerWorld/Printables/Thingiverse → produse-ciornă în categoria aleasă.
@@ -68,6 +68,11 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **De la client:** date firmă (CUI, adresă, telefon, email), localitatea atelierului, imprimantele folosite, primele produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
 
 ## 7. Jurnal sesiuni
+
+### 2026-12-01 · Sesiunea 1 (partea 12)
+- **Prețuri (decizie client):** filament 200 lei/kg, imprimare 20 lei/oră, profit 15%, TVA 21%. Implementat ca setări în admin (Setări → Setări preț) + câmpul „Preț calculat automat” la produs; salvarea setărilor recalculează toate produsele. Testat. Toate cele 39 de produse au preț (9 … 983 lei).
+- Calculatorul demonstrativ de pe prima pagină folosește aceleași tarife.
+- Observații pentru client: produsele cu timp lung (sete întregi pe placă: vaze ×3, spinnere ×6) ies scumpe la 20 lei/oră; produsele foarte mici ies sub 15 lei. Propuse: preț minim și tarif orar mai mic pentru imprimările lungi.
 
 ### 2026-12-01 · Sesiunea 1 (partea 11)
 - **Decizie client:** fiecare model preluat se reface ca design propriu, apoi se publică. Adăugat câmpul `redesign` la produse (*De refăcut / În lucru / Gata · design propriu*), coloană în admin; „Gata” = design propriu → se poate publica, pe site apare „Design Tekton 3D” fără atribuire. Regulile despre ce înseamnă design propriu sunt în `docs/CATALOG.md`.

@@ -1,4 +1,5 @@
 import { APIError, type CollectionConfig } from 'payload';
+import { computePrice, type Pricing } from '../globals/PricingSettings';
 
 // Licențele care permit vânzarea pieselor imprimate fără acord separat de la autor.
 export const COMMERCIAL_LICENSES = ['cc0', 'cc-by', 'cc-by-sa'];
@@ -49,9 +50,21 @@ export const Products: CollectionConfig = {
             {
               type: 'row',
               fields: [
-                { name: 'price', type: 'number', min: 0, label: { ro: 'Preț (lei, cu TVA)', en: 'Price (RON, incl. VAT)' } },
+                {
+                  name: 'price',
+                  type: 'number',
+                  min: 0,
+                  label: { ro: 'Preț (lei, cu TVA)', en: 'Price (RON, incl. VAT)' },
+                  admin: { description: { ro: 'Cu „Preț calculat automat” bifat, se calculează din greutate și timp (Setări → Setări preț).', en: 'Computed automatically when “Automatic price” is on.' } },
+                },
                 { name: 'salePrice', type: 'number', min: 0, label: { ro: 'Preț redus (opțional)', en: 'Sale price' } },
               ],
+            },
+            {
+              name: 'autoPrice',
+              type: 'checkbox',
+              defaultValue: true,
+              label: { ro: 'Preț calculat automat din greutate și timpul de imprimare', en: 'Automatic price from weight and print time' },
             },
             {
               name: 'materials',
@@ -178,7 +191,14 @@ export const Products: CollectionConfig = {
   ],
   hooks: {
     beforeChange: [
-      ({ data }) => {
+      async ({ data, req }) => {
+        // Preț automat: (grame × lei/g + ore × tarif) × profit × TVA, din Setări preț.
+        if (data.autoPrice !== false && Number(data.weightGrams) > 0 && Number(data.printHours) > 0) {
+          const settings = (await req.payload.findGlobal({ slug: 'pricing-settings', req })) as unknown as Pricing;
+          if (settings?.filamentPerKg != null && settings?.hourRate != null) {
+            data.price = computePrice(settings, Number(data.weightGrams), Number(data.printHours));
+          }
+        }
         const src = data.source ?? {};
         // Un redesign terminat (desenat de la zero de Tekton 3D) e design propriu.
         const own = !src.type || src.type === 'tekton' || data.redesign === 'done';

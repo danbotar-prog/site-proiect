@@ -6,14 +6,15 @@ import { Icon } from './Icons';
 
 // Previzualizare a calculatorului (Etapa 3). Tarifele de aici sunt PROVIZORII, doar pentru demonstrație.
 // În Etapa 3, parametrii vin din panoul de administrare, iar volumul se citește din fișierul 3D încărcat.
+// Tarifele clientului (2026-12-01): filament 200 lei/kg, 20 lei/oră, profit 15%, TVA 21%.
 const MATERIALS = [
-  { id: 'PLA', density: 1.24, leiPerKg: 120, speed: 1 },
-  { id: 'PETG', density: 1.27, leiPerKg: 130, speed: 0.9 },
-  { id: 'ABS', density: 1.04, leiPerKg: 140, speed: 0.85 },
-  { id: 'TPU', density: 1.21, leiPerKg: 190, speed: 0.55 },
+  { id: 'PLA', density: 1.24, leiPerKg: 200, speed: 1 },
+  { id: 'PETG', density: 1.27, leiPerKg: 200, speed: 0.9 },
+  { id: 'ABS', density: 1.04, leiPerKg: 200, speed: 0.85 },
+  { id: 'TPU', density: 1.21, leiPerKg: 200, speed: 0.55 },
 ] as const;
 
-const EXAMPLE = { volumeCm3: 38.4, fillFactor: 0.46, cm3PerHour: 11, ratePerHour: 6, setup: 4, margin: 0.35, vat: 0.21, minPrice: 25 };
+const EXAMPLE = { volumeCm3: 38.4, fillFactor: 0.46, cm3PerHour: 11, ratePerHour: 20, setup: 0, margin: 0.15, vat: 0.21, minPrice: 0 };
 
 export function CalculatorPreview({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const t = dict.calculator;

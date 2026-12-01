@@ -70,6 +70,14 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 
 ## 7. Jurnal sesiuni
 
+### 2026-12-01 · Sesiunea 1 (partea 16)
+- Clientul și-a creat contul de administrator pe site-ul live. (Și-a scris parola în chat; i s-a cerut s-o schimbe. Parolele nu se notează nicăieri.)
+- **Decizie client: domeniul `tekton3d.ro`.** Pare liber (niciun site găsit); se cumpără de client la un registrar .ro.
+- Domeniile au fost adăugate deja în Railway (serviciul `tekton-3d`). Înregistrări DNS cerute:
+  - `tekton3d.ro` (rădăcină): CNAME → `yiwi29b0.up.railway.app` (necesită CNAME la rădăcină → DNS la Cloudflare, gratuit)
+  - `www.tekton3d.ro`: CNAME → `5pim3cdl.up.railway.app`
+- Plan: registrar .ro → nameserverele Cloudflare → owner-ul pune înregistrările prin API-ul Cloudflare (token de la client, salvat ca secret de rețea).
+
 ### 2026-12-01 · Sesiunea 1 (partea 15)
 - **Site-ul e online pe Railway:** https://tekton-3d-production.up.railway.app. Configurat de owner prin API-ul Railway (tokenul clientului e salvat ca secret de rețea al mediului cloud `site-proiect`, nu în repository).
 - Proiect Railway `tekton-3d` (workspace „Botar Alex's Projects”), mediul `production`: serviciul `Postgres` (imagine postgres-ssl:16, volum `/var/lib/postgresql/data`) și serviciul `tekton-3d` (GitHub `danbotar-prog/site-proiect`, ramura **`tekton-3d`**, volum `/app/uploads`, variabile `DATABASE_URL=${{Postgres.DATABASE_URL}}`, `PAYLOAD_SECRET` generat de Railway, `UPLOADS_DIR`, `NODE_ENV`).

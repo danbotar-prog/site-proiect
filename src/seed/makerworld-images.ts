@@ -16,6 +16,14 @@ const file = path.join(dirname, 'makerworld-images.json');
 if (!fs.existsSync(file)) process.exit(0);
 const map = JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, string[]>;
 
+function sniff(b: Buffer): string | null {
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'image/png';
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
+  if (b.subarray(0, 4).toString('ascii') === 'GIF8') return 'image/gif';
+  if (b.subarray(0, 4).toString('ascii') === 'RIFF' && b.subarray(8, 12).toString('ascii') === 'WEBP') return 'image/webp';
+  return null;
+}
+
 const payload = await getPayload({ config });
 let added = 0;
 let products = 0;
@@ -30,9 +38,12 @@ for (const [id, urls] of Object.entries(map)) {
     if (!/^https:\/\//.test(url)) continue;
     try {
       const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Tekton3D test import)' } });
-      const type = res.headers.get('content-type') || '';
-      if (!res.ok || !type.startsWith('image/')) throw new Error(`${res.status} ${type}`);
+      if (!res.ok) throw new Error(`${res.status}`);
       const data = Buffer.from(await res.arrayBuffer());
+      // Unele poze vin cu tipul „application/octet-stream”: tipul se recunoaște din primii octeți.
+      const header = res.headers.get('content-type') || '';
+      const type = header.startsWith('image/') ? header : sniff(data);
+      if (!type) throw new Error(`tip necunoscut (${header})`);
       const sub = type.split(';')[0].split('/')[1] || 'jpg';
       const ext = sub === 'jpeg' ? 'jpg' : sub === 'svg+xml' ? 'svg' : sub;
       const media = await payload.create({

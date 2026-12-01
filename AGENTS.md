@@ -60,10 +60,14 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **Încă demonstrativ:** produsele recomandate și exemplul de calculator sunt date de prezentare din `src/content/`.
 - **Back-end:** Payload CMS la `/admin` (în română): Produse, Categorii, Poze și clipuri, Modele 3D, Echipa. Paginile `/catalog`, `/catalog/[categorie]`, `/produs/[slug]` citesc din baza de date.
 - **Import:** admin → Catalog → Import din linkuri: linkuri MakerWorld/Printables/Thingiverse → produse-ciornă în categoria aleasă.
-- **Urmează:** linkurile reale de la client (`docs/MAKERWORLD-LISTA.md`), hosting (decizie client), calculatorul de preț (Etapa 3).
+- **Urmează:** linkurile reale de la client (pagina-listă online, vezi jurnalul), punerea online pe Railway, calculatorul de preț (Etapa 3).
 - **De la client:** date firmă (CUI, adresă, telefon, email), localitatea atelierului, imprimantele folosite, primele produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
 
 ## 7. Jurnal sesiuni
+
+### 2026-12-01 · Sesiunea 1 (partea 6)
+- **Decizie client: hosting pe Railway, planul Hobby (~5 $/lună).** Urmează: clientul își face cont Railway și îl leagă de GitHub; owner-ul configurează PostgreSQL, migrațiile și publicarea.
+- Lista MakerWorld e acum o pagină online care se salvează singură: https://claude.ai/artifact/FL136qshQw7cf4WqDyEvdp (colecția `liste`, câte un document pe categorie, cu `items: [{url, license}]`). Owner-ul o citește cu ArtifactData și importă linkurile în admin.
 
 ### 2026-11-29 · Sesiunea 1 (partea 5)
 - Clientul: „în prima fază, modelele de pe MakerWorld”. Construit **Import din linkuri** (`src/collections/ModelImports.ts`, `src/lib/modelLinks.ts`): numele se deduce din adresă, licența pornește ca „standard MakerWorld” (nu se poate vinde), produsele sunt ciorne.

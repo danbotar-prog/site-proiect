@@ -106,7 +106,7 @@ Ordinea etapelor e gândită astfel încât fiecare să se sprijine pe cea anter
 
 | # | Decizie | Recomandarea owner-ului |
 |---|---|---|
-| 1 | Hosting | Varianta A (Vercel + Neon + R2) |
+| 1 | Hosting | **Decis: Railway Hobby (~5 $/lună)** |
 | 2 | Procesator plăți | Stripe (integrare simplă, RON); Netopia dacă vrei procesator românesc |
 | 3 | Program facturare | SmartBill (cel mai răspândit, API bun) |
 | 4 | Curieri | Sameday (easybox) + Fan Courier |

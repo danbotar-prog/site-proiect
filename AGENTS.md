@@ -69,6 +69,10 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 
 ## 7. Jurnal sesiuni
 
+### 2026-12-01 · Sesiunea 1 (partea 14)
+- Clientul și-a făcut cont Railway și l-a autorizat pe GitHub. Proiectul a fost pregătit pentru Railway: migrația PostgreSQL inițială (`src/migrations/`), pornire cu migrare automată și încărcare inițială o singură dată (`src/seed/bootstrap.ts`), `railway.json`, fișiere încărcate pe volum (`UPLOADS_DIR`). Detalii în `docs/ARHITECTURA.md`. Testat cu PostgreSQL 16 local.
+- Urmează: token Railway de la client → creare proiect, Postgres, volum, variabile, domeniu.
+
 ### 2026-12-01 · Sesiunea 1 (partea 13)
 - **Decizie client:** tarif imprimare **10 lei/oră** (în loc de 20) și **preț minim 25 lei**. Restul neschimbat (200 lei/kg, profit 15%, TVA 21%). Valorile sunt implicite în `src/globals/PricingSettings.ts` și se scriu la `npm run seed` dacă setările nu au fost încă salvate din admin. Prețuri: 25 … 575 lei.
 

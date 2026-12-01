@@ -99,3 +99,14 @@ Până la Etapa 7, clientul vede site-ul printr-o previzualizare publicată ca A
 2. din `out/ro.html` și `out/en.html` se ia conținutul paginii, fără scripturile Next.js; CSS-ul se include în pagină;
 3. interactivitatea se refac în JavaScript simplu (meniu, limbă, calculator), iar scena 3D folosește același
    `src/lib/tektonScene.ts`, transpilat cu TypeScript și rulat cu three.js r128 de pe cdnjs.
+
+## Publicare pe Railway (decis 2026-12-01)
+
+- `railway.json`: build `npm run build`, pornire `npm run start:railway` = `payload migrate` → `bootstrap` → `next start`.
+- **Migrații:** `src/migrations/` (PostgreSQL). La orice schimbare de câmpuri sau colecții se generează o migrație nouă
+  cu un PostgreSQL local: `DATABASE_URL=postgres://… npx payload migrate:create nume` și se adaugă în commit.
+- **Prima pornire** (`src/seed/bootstrap.ts`): dacă baza nu are categorii, încarcă categoriile, setările de preț și modelele MakerWorld.
+  La pornirile următoare nu face nimic, ca să nu suprascrie modificările din admin.
+- **Fișiere încărcate:** pe volumul Railway montat la `/app/uploads` (variabila `UPLOADS_DIR=/app/uploads`).
+- **Variabile pe Railway:** `DATABASE_URL` (din serviciul Postgres), `PAYLOAD_SECRET` (aleatoriu), `UPLOADS_DIR`, `NODE_ENV=production`.
+- Testat local cu PostgreSQL 16 în mod producție: migrare, încărcare inițială, pagini, admin, a doua pornire fără reîncărcare.

@@ -52,6 +52,8 @@ export const Media: CollectionConfig = {
     ],
   },
   upload: {
+    // Pe Railway, UPLOADS_DIR indică volumul permanent (ex. /app/uploads); local: ./media
+    staticDir: process.env.UPLOADS_DIR ? `${process.env.UPLOADS_DIR}/media` : 'media',
     mimeTypes: ['image/*', 'video/mp4', 'video/webm'],
     imageSizes: [
       { name: 'thumb', width: 400, height: 400, position: 'centre' },

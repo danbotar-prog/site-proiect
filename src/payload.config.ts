@@ -14,6 +14,7 @@ import { Models3D } from './collections/Models3D';
 import { Products } from './collections/Products';
 import { Users } from './collections/Users';
 import { PricingSettings } from './globals/PricingSettings';
+import { migrations } from './migrations';
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -49,7 +50,7 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: databaseUrl.startsWith('postgres')
-    ? postgresAdapter({ pool: { connectionString: databaseUrl } })
+    ? postgresAdapter({ pool: { connectionString: databaseUrl }, migrationDir: path.resolve(dirname, 'migrations'), push: false, prodMigrations: migrations })
     : sqliteAdapter({ client: { url: databaseUrl } }),
   sharp,
 });

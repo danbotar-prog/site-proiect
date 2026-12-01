@@ -12,7 +12,10 @@
     "generate:types": "payload generate:types",
     "seed": "payload run src/seed/run.ts",
     "seed:makerworld": "payload run src/seed/makerworld.ts",
-    "seed:makerworld-data": "payload run src/seed/makerworld-data.ts"
+    "seed:makerworld-data": "payload run src/seed/makerworld-data.ts",
+    "migrate": "payload migrate",
+    "bootstrap": "payload run src/seed/bootstrap.ts",
+    "start:railway": "payload migrate && payload run src/seed/bootstrap.ts && next start"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "^3.94.2",
@@ -35,5 +38,8 @@
     "@types/three": "^0.187.0",
     "typescript": "^5.9.3"
   },
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  }
 }

@@ -8,7 +8,7 @@ export const Models3D: CollectionConfig = {
   admin: { group: { ro: 'Catalog', en: 'Catalog' } },
   access: { read: ({ req }) => Boolean(req.user) },
   fields: [{ name: 'title', type: 'text', label: { ro: 'Denumire', en: 'Title' } }],
-  upload: true,
+  upload: { staticDir: process.env.UPLOADS_DIR ? `${process.env.UPLOADS_DIR}/models3d` : 'models3d' },
   hooks: {
     beforeOperation: [
       ({ req, operation }) => {

@@ -60,7 +60,7 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **Etapa:** 2 · Back-end și catalog, în lucru (vezi `docs/PLAN.md`).
 - **Funcționează:** pagina principală în română (`/ro`) și engleză (`/en`), design întunecat, „Cubul Tekton” 3D în hero (`src/lib/tektonScene.ts`), secțiuni de funnel.
 - **Categorii:** cele 9 categorii finale din `docs/CATALOG.md` apar pe prima pagină.
-- **Produse:** 39 de modele MakerWorld (licență CC0 declarată de client), publicate local; 4 bifate „Recomandat”, afișate pe prima pagină. Fără poze și fără prețuri încă („Preț la cerere”).
+- **Produse:** 39 de modele MakerWorld cu date complete (autor, licență, descriere RO/EN, timp, greutate). **Doar 2 se pot vinde** (Ladă pentru baterii · CC0, Triunghiul lui Penrose · CC BY) și sunt publice; celelalte 37 sunt ciorne (licență standard / exclusivă / NC). Fără poze și fără prețuri încă („Preț la cerere”).
 - **Încă demonstrativ:** exemplul de calculator; produsele demonstrative din `src/content/` apar doar dacă nu există produse recomandate în baza de date.
 - **Back-end:** Payload CMS la `/admin` (în română): Produse, Categorii, Poze și clipuri, Modele 3D, Echipa. Paginile `/catalog`, `/catalog/[categorie]`, `/produs/[slug]` citesc din baza de date.
 - **Import:** admin → Catalog → Import din linkuri: linkuri MakerWorld/Printables/Thingiverse → produse-ciornă în categoria aleasă.
@@ -68,6 +68,12 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **De la client:** date firmă (CUI, adresă, telefon, email), localitatea atelierului, imprimantele folosite, primele produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
 
 ## 7. Jurnal sesiuni
+
+### 2026-12-01 · Sesiunea 1 (partea 10)
+- Clientul a extras cu Claude in Chrome datele celor 39 de modele. **Licențele reale:** 31 Standard Digital File License, 3 MakerWorld Exclusive, 3 CC BY-NC(-SA/-ND), 1 CC BY, 1 CC0. Declarația anterioară „toate CC0” era greșită.
+- Datele (fără textele originale ale autorilor; descrieri scrise de owner în RO și EN) sunt în `src/seed/makerworld-data.json`; licențele reale sunt și în `makerworld-start.json`, iar `seed:makerworld` publică doar modelele vânzabile. Testat de la zero: seed → seed:makerworld (PUBLISH=1) → seed:makerworld-data = 2 produse publice.
+- Prima pagină: dacă nu există produse recomandate publicate, arată cele mai noi produse publicate.
+- **Decizie de luat de client:** licențe comerciale de la autori pentru modelele dorite, sau alte modele CC0 / CC BY (filtrul de licență din MakerWorld), sau modele proprii.
 
 ### 2026-12-01 · Sesiunea 1 (partea 9)
 - **Import poze** în admin (`/admin/import-poze`, link în meniu): lista produselor preluate, cu linkul spre model și o zonă în care se trag pozele (`src/components/admin/`).

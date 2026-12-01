@@ -17,8 +17,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const d = getDictionary(locale);
-  // Produsele bifate „Recomandat pe prima pagină” în admin; dacă nu există, rămân exemplele demonstrative.
-  const featured = await getProducts(locale, { featured: true, limit: 4 }).catch(() => []);
+  // Produsele bifate „Recomandat pe prima pagină” în admin; apoi cele mai noi; abia la final exemplele demonstrative.
+  let featured = await getProducts(locale, { featured: true, limit: 4 }).catch(() => []);
+  // Fără produse recomandate publicate: se afișează cele mai noi produse publicate.
+  if (!featured.length) featured = await getProducts(locale, { limit: 4 }).catch(() => []);
   const trustIcons: IconName[] = ['target', 'truck', 'lock'];
   const whyIcons: IconName[] = ['target', 'palette', 'bolt', 'shield'];
 

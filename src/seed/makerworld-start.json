@@ -1,7 +1,7 @@
 {
   "_info": "Primele modele MakerWorld alese de client (2026-12-01), împărțite pe categorii de owner. Se importă cu `npm run seed:makerworld` (ciorne) sau `PUBLISH=1 npm run seed:makerworld` (publicate). Licența implicită: `_license`.",
-  "_license": "cc0",
-  "_licenseNote": "Licență CC0 declarată de client (filtru „licenses=CC0” pe MakerWorld, 2026-12-01). De confirmat pe pagina modelului înainte de lansare.",
+  "_license": "makerworld-standard",
+  "_licenseNote": "Licență verificată pe pagina modelului (2026-12-01, prin extensia Claude in Chrome).",
   "_removed": [
     "https://makerworld.com/en/models/1995563-christmas-death-star-bauble-starwars"
   ],
@@ -10,71 +10,97 @@
       "url": "https://makerworld.com/en/models/3704573-leveltech-heavy-duty-adjustable-furniture-feet",
       "ro": "Picioare reglabile pentru mobilier, rezistente",
       "en": "Heavy-duty adjustable furniture feet",
-      "featured": true
+      "featured": true,
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/3434883-access-panel-customizable-wall-cabinet-door",
       "ro": "Ușă de vizitare pentru perete, personalizabilă",
-      "en": "Customizable wall access panel"
+      "en": "Customizable wall access panel",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/1357994-door-catch",
       "ro": "Opritor de ușă",
-      "en": "Door catch"
+      "en": "Door catch",
+      "license": "cc-by-nc",
+      "licenseSource": "CC BY-NC-SA"
     }
   ],
   "auto-moto": [
     {
       "url": "https://makerworld.com/en/models/1096935-mountain-bike-vertical-wall-mount",
       "ro": "Suport vertical de perete pentru bicicletă MTB",
-      "en": "Vertical wall mount for mountain bikes"
+      "en": "Vertical wall mount for mountain bikes",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/3046625-universal-motorcycle-fairing-u-clip",
       "ro": "Clips universal în U pentru carenaj moto",
-      "en": "Universal motorcycle fairing U-clip"
+      "en": "Universal motorcycle fairing U-clip",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     }
   ],
   "casa-bucatarie": [
     {
       "url": "https://makerworld.com/en/models/3522484-egg-dispenser",
       "ro": "Dozator de ouă",
-      "en": "Egg dispenser"
+      "en": "Egg dispenser",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/1636314-compartment-toilet-paper-holder",
       "ro": "Suport de hârtie igienică cu compartiment",
-      "en": "Toilet paper holder with compartment"
+      "en": "Toilet paper holder with compartment",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/1971172-auto-locking-hanger-gravity-towel-hook-ribbed",
       "ro": "Cârlig de prosop cu blocare automată",
-      "en": "Auto-locking towel hook"
+      "en": "Auto-locking towel hook",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/189281-cat-ring-toy-donut-inifinty-ball-loop",
       "ro": "Jucărie inel pentru pisici",
-      "en": "Cat ring toy"
+      "en": "Cat ring toy",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/2508983-stackable-large-square-storage-basket",
       "ro": "Coș de depozitare pătrat, stivuibil",
-      "en": "Stackable square storage basket"
+      "en": "Stackable square storage basket",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/1161151-the-crazy-crocodile-clip",
       "ro": "Clemă pentru pungi Crocodil",
-      "en": "Crocodile bag clip"
+      "en": "Crocodile bag clip",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/2281924-toothpick-dispenser-fully-printed-v2",
       "ro": "Dozator de scobitori",
-      "en": "Toothpick dispenser"
+      "en": "Toothpick dispenser",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/379430-wall-mounted-practical-toothbrush-holder",
       "ro": "Suport de perete pentru periuțe de dinți",
-      "en": "Wall-mounted toothbrush holder"
+      "en": "Wall-mounted toothbrush holder",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     }
   ],
   "decor-arta": [
@@ -82,146 +108,198 @@
       "url": "https://makerworld.com/en/models/1783622-modern-japandi-vase",
       "ro": "Vază Japandi modernă",
       "en": "Modern Japandi vase",
-      "featured": true
+      "featured": true,
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/3461316-stairway-to-the-mind-surreal-head-sculpture",
       "ro": "Sculptură suprarealistă „Scara spre minte”",
-      "en": "Stairway to the Mind surreal sculpture"
+      "en": "Stairway to the Mind surreal sculpture",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/110424-christmas-tree-realistic-different-sizes",
       "ro": "Brad de Crăciun realist",
-      "en": "Realistic Christmas tree"
+      "en": "Realistic Christmas tree",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/1658359-penrosetriangle",
       "ro": "Triunghiul lui Penrose",
-      "en": "Penrose triangle"
+      "en": "Penrose triangle",
+      "license": "cc-by",
+      "licenseSource": "CC BY"
     },
     {
       "url": "https://makerworld.com/en/models/3338545-christmas-tree-minimalistic-decor-no-supports-art",
       "ro": "Brăduț de Crăciun minimalist",
-      "en": "Minimalist Christmas tree"
+      "en": "Minimalist Christmas tree",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     }
   ],
   "birou-gadgeturi": [
     {
       "url": "https://makerworld.com/en/models/1574312-design-headphone-stand-swing-quickprint",
       "ro": "Suport de căști Swing",
-      "en": "Swing headphone stand"
+      "en": "Swing headphone stand",
+      "license": "cc-by-nc",
+      "licenseSource": "CC BY-NC-ND"
     },
     {
       "url": "https://makerworld.com/en/models/2538763-print-in-place-cable-holder-fast-print",
       "ro": "Suport de cabluri dintr-o bucată",
-      "en": "Print-in-place cable holder"
+      "en": "Print-in-place cable holder",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/2520574-laptop-riser-laptop-riser-ergonomic-stand-with-tra",
       "ro": "Suport ergonomic pentru laptop",
       "en": "Ergonomic laptop riser",
-      "featured": true
+      "featured": true,
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/2268549-usb-cable-organizer-box-tray-iphone-samsung",
       "ro": "Cutie organizator pentru cabluri USB",
-      "en": "USB cable organizer box"
+      "en": "USB cable organizer box",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/1524258-usb-cable-organizer",
       "ro": "Organizator de cabluri USB",
-      "en": "USB cable organizer"
+      "en": "USB cable organizer",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/3292271-racing-bucket-seat-phone-stand",
       "ro": "Suport de telefon în formă de scaun de curse",
-      "en": "Racing bucket seat phone stand"
+      "en": "Racing bucket seat phone stand",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     }
   ],
   "unelte-atelier": [
     {
       "url": "https://makerworld.com/en/models/1209640-beer-battery-crate",
       "ro": "Ladă pentru baterii în stil ladă de bere",
-      "en": "Beer-crate battery box"
+      "en": "Beer-crate battery box",
+      "license": "cc0",
+      "licenseSource": "CC0"
     },
     {
       "url": "https://makerworld.com/en/models/1897334-package-opener-100-filling",
       "ro": "Deschizător de colete",
-      "en": "Package opener"
+      "en": "Package opener",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/3421758-port-cleaning-tool",
       "ro": "Unealtă pentru curățat porturi",
-      "en": "Port cleaning tool"
+      "en": "Port cleaning tool",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     }
   ],
   "hobby-diy": [
     {
       "url": "https://makerworld.com/en/models/3169085-7-segment-mechanical-display",
       "ro": "Afișaj mecanic cu 7 segmente",
-      "en": "Mechanical 7-segment display"
+      "en": "Mechanical 7-segment display",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/2090262-anatomically-correct-18-piece-magnetic-skull-edu",
       "ro": "Craniu anatomic magnetic, 18 piese",
-      "en": "18-piece magnetic anatomical skull"
+      "en": "18-piece magnetic anatomical skull",
+      "license": "cc-by-nc",
+      "licenseSource": "CC BY-NC-SA"
     },
     {
       "url": "https://makerworld.com/en/models/3026590-nyxfalcon-just-6g-high-speed-canard-glider",
       "ro": "Planor NyxFalcon de 6 g",
-      "en": "NyxFalcon 6 g glider"
+      "en": "NyxFalcon 6 g glider",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     }
   ],
   "jocuri-miniaturi": [
     {
       "url": "https://makerworld.com/en/models/2397308-zephyra-articulated-snake",
       "ro": "Șarpe articulat Zephyra",
-      "en": "Zephyra articulated snake"
+      "en": "Zephyra articulated snake",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/3328998-articulated-crystal-dragon-fast-cool-looking-flexy",
       "ro": "Dragon de cristal articulat",
       "en": "Articulated crystal dragon",
-      "featured": true
+      "featured": true,
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/1755208-my-10-star-fidget-design",
       "ro": "Jucărie fidget stea cu 10 colțuri",
-      "en": "10-point star fidget"
+      "en": "10-point star fidget",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/2559326-don-t-break-the-ice-inspired-game",
       "ro": "Joc de îndemânare „Sloiul de gheață”",
       "en": "Ice block tapping game",
-      "note": "Atenție: „Don't Break the Ice” e marcă Hasbro. Pe site se vinde doar sub alt nume, fără numele sau ambalajul original."
+      "note": "Atenție: „Don't Break the Ice” e marcă Hasbro. Pe site se vinde doar sub alt nume, fără numele sau ambalajul original.",
+      "license": "other",
+      "licenseSource": "MakerWorld Exclusive License"
     },
     {
       "url": "https://makerworld.com/en/models/3516625-ultra-flexible-fidget-fabric-nasa-hexagon-shape",
       "ro": "Țesătură flexibilă fidget, model hexagonal",
       "en": "Flexible hexagon fidget fabric",
-      "note": "Atenție: numele NASA nu se folosește pe site."
+      "note": "Atenție: numele NASA nu se folosește pe site.",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     },
     {
       "url": "https://makerworld.com/en/models/2247117-magic-illusion-spinner",
       "ro": "Spinner cu iluzie optică",
-      "en": "Magic illusion spinner"
+      "en": "Magic illusion spinner",
+      "license": "other",
+      "licenseSource": "MakerWorld Exclusive License"
     },
     {
       "url": "https://makerworld.com/en/models/654785-planetary-gears-finger-fidget-spinners",
       "ro": "Fidget spinner cu angrenaj planetar",
-      "en": "Planetary gear fidget spinner"
+      "en": "Planetary gear fidget spinner",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     }
   ],
   "personalizate": [
     {
       "url": "https://makerworld.com/en/models/3496097-shopping-cart-token",
       "ro": "Fisă pentru cărucior de cumpărături (breloc)",
-      "en": "Shopping cart token keychain"
+      "en": "Shopping cart token keychain",
+      "license": "other",
+      "licenseSource": "MakerWorld Exclusive License"
     },
     {
       "url": "https://makerworld.com/en/models/89566-beercounter-v5-bottle-opener",
       "ro": "Desfăcător de sticle cu numărător",
-      "en": "Counting bottle opener"
+      "en": "Counting bottle opener",
+      "license": "makerworld-standard",
+      "licenseSource": "Standard Digital File License"
     }
   ]
 }

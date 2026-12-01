@@ -91,6 +91,7 @@ for (const it of items) {
         ...(license ? { license } : {}),
         ...(it.likes ? { likes: it.likes } : {}),
         ...(it.downloads ? { downloads: it.downloads } : {}),
+        ...(it.license ? { licenseNotes: `Licență verificată pe pagina modelului (prin extensia Claude in Chrome): ${it.license}.` } : {}),
       },
   };
   try {

@@ -14,7 +14,10 @@ import { getPayload } from 'payload';
 import { fileURLToPath } from 'url';
 import { parseModelLink } from '../lib/modelLinks';
 
-type Entry = { url: string; ro: string; en: string; note?: string; license?: string; featured?: boolean };
+type Entry = { url: string; ro: string; en: string; note?: string; license?: string; licenseSource?: string; featured?: boolean };
+
+// Licențele care permit vânzarea pieselor imprimate (aceeași regulă ca în colecția Produse).
+const SELLABLE = ['cc0', 'cc-by', 'cc-by-sa'];
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = JSON.parse(fs.readFileSync(path.join(dirname, 'makerworld-start.json'), 'utf8')) as Record<string, Entry[] | string>;
@@ -42,15 +45,16 @@ for (const [slug, entries] of Object.entries(data)) {
       continue;
     }
     const license = e.license ?? defaultLicense;
-    const licenseNotes = [defaultNote, e.note].filter(Boolean).join(' ');
-    const status = publish ? 'published' : 'draft';
+    const licenseNotes = [defaultNote, e.licenseSource ? `Licența de pe MakerWorld: ${e.licenseSource}.` : '', e.note].filter(Boolean).join(' ');
+    // Se publică doar modelele cu licență care permite vânzarea; restul rămân ciorne.
+    const status = publish && SELLABLE.includes(license) ? 'published' : 'draft';
     const existing = await payload.find({ collection: 'products', where: { 'source.url': { equals: parsed.url } }, limit: 1, draft: true });
     if (existing.docs[0]) {
       const old = existing.docs[0] as { id: number | string; source?: Record<string, unknown> };
       await payload.update({
         collection: 'products',
         id: old.id,
-        draft: !publish,
+        draft: status !== 'published',
         locale: 'ro',
         data: { _status: status, featured: Boolean(e.featured), source: { ...old.source, author: old.source?.author || AUTHOR, license, licenseNotes } } as never,
       });
@@ -59,7 +63,7 @@ for (const [slug, entries] of Object.entries(data)) {
     }
     const doc = await payload.create({
       collection: 'products',
-      draft: !publish,
+      draft: status !== 'published',
       locale: 'ro',
       data: {
         title: e.ro,
@@ -70,7 +74,7 @@ for (const [slug, entries] of Object.entries(data)) {
         source: { type: 'makerworld', url: parsed.url, license, commercialLicense: false, licenseNotes, author: AUTHOR },
       } as never,
     });
-    await payload.update({ collection: 'products', id: doc.id, draft: !publish, locale: 'en', data: { title: e.en, _status: status } as never });
+    await payload.update({ collection: 'products', id: doc.id, draft: status !== 'published', locale: 'en', data: { title: e.en, _status: status } as never });
     created++;
   }
 }

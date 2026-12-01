@@ -58,6 +58,7 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 ## 6. Stare curentă
 
 - **Etapa:** 2 · Back-end și catalog, în lucru (vezi `docs/PLAN.md`).
+- **Online (Railway):** https://tekton-3d-production.up.railway.app (admin: `/admin`). Fiecare push pe ramura `tekton-3d` publică automat o versiune nouă.
 - **Funcționează:** pagina principală în română (`/ro`) și engleză (`/en`), design întunecat, „Cubul Tekton” 3D în hero (`src/lib/tektonScene.ts`), secțiuni de funnel.
 - **Categorii:** cele 9 categorii finale din `docs/CATALOG.md` apar pe prima pagină.
 - **Produse:** 39 de modele MakerWorld cu date complete (autor, licență, descriere RO/EN, timp, greutate). **Doar 2 se pot vinde** (Ladă pentru baterii · CC0, Triunghiul lui Penrose · CC BY) și sunt publice; celelalte 37 sunt ciorne (licență standard / exclusivă / NC). Prețuri calculate automat din Setări preț; fără poze încă.
@@ -68,6 +69,13 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **De la client:** date firmă (CUI, adresă, telefon, email), localitatea atelierului, imprimantele folosite, primele produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
 
 ## 7. Jurnal sesiuni
+
+### 2026-12-01 · Sesiunea 1 (partea 15)
+- **Site-ul e online pe Railway:** https://tekton-3d-production.up.railway.app. Configurat de owner prin API-ul Railway (tokenul clientului e salvat ca secret de rețea al mediului cloud `site-proiect`, nu în repository).
+- Proiect Railway `tekton-3d` (workspace „Botar Alex's Projects”), mediul `production`: serviciul `Postgres` (imagine postgres-ssl:16, volum `/var/lib/postgresql/data`) și serviciul `tekton-3d` (GitHub `danbotar-prog/site-proiect`, ramura **`tekton-3d`**, volum `/app/uploads`, variabile `DATABASE_URL=${{Postgres.DATABASE_URL}}`, `PAYLOAD_SECRET` generat de Railway, `UPLOADS_DIR`, `NODE_ENV`).
+- Prima construcție a luat din greșeală ramura `main`; corectat cu `serviceConnect` pe `tekton-3d`.
+- La prima pornire: migrare + 53 categorii + setări preț + 39 produse (2 publice). Verificat: toate paginile 200.
+- **De făcut imediat de client:** contul de administrator la `/admin` (primul cont creat devine administrator).
 
 ### 2026-12-01 · Sesiunea 1 (partea 14)
 - Clientul și-a făcut cont Railway și l-a autorizat pe GitHub. Proiectul a fost pregătit pentru Railway: migrația PostgreSQL inițială (`src/migrations/`), pornire cu migrare automată și încărcare inițială o singură dată (`src/seed/bootstrap.ts`), `railway.json`, fișiere încărcate pe volum (`UPLOADS_DIR`). Detalii în `docs/ARHITECTURA.md`. Testat cu PostgreSQL 16 local.

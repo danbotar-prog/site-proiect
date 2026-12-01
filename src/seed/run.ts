@@ -131,10 +131,10 @@ for (const [i, c] of CATEGORIES.entries()) {
 }
 payload.logger.info(`Categorii sincronizate: ${count}`);
 
-// Setările de preț stabilite de client (2026-12-01). Se schimbă oricând din admin → Setări → Setări preț.
-const pricing = (await payload.findGlobal({ slug: 'pricing-settings' })) as { filamentPerKg?: number | null };
-if (!pricing?.filamentPerKg) {
-  await payload.updateGlobal({ slug: 'pricing-settings', data: { filamentPerKg: 200, hourRate: 20, marginPercent: 15, vatPercent: 21, extraPerProduct: 0, minPrice: 0 } as never });
-  payload.logger.info('Setări preț: 200 lei/kg, 20 lei/oră, profit 15%, TVA 21%.');
+// Setările de preț stabilite de client (2026-12-01). Se scriu doar dacă nu au fost salvate încă din admin.
+const pricing = (await payload.findGlobal({ slug: 'pricing-settings' })) as { updatedAt?: string | null };
+if (!pricing?.updatedAt) {
+  await payload.updateGlobal({ slug: 'pricing-settings', data: { filamentPerKg: 200, hourRate: 10, marginPercent: 15, vatPercent: 21, extraPerProduct: 0, minPrice: 25 } as never });
+  payload.logger.info('Setări preț: 200 lei/kg, 10 lei/oră, profit 15%, TVA 21%, preț minim 25 lei.');
 }
 process.exit(0);

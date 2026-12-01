@@ -58,7 +58,7 @@ docs/                        # documentația proiectului
 
 ## Prețul produselor (activ din 2026-12-01)
 
-Admin → Setări → **Setări preț** (`src/globals/PricingSettings.ts`). Valorile clientului: filament 200 lei/kg, 20 lei/oră, profit 15%, TVA 21%.
+Admin → Setări → **Setări preț** (`src/globals/PricingSettings.ts`). Valorile clientului: filament 200 lei/kg, 10 lei/oră, profit 15%, TVA 21%, preț minim 25 lei.
 
 ```
 preț = ceil((grame × lei/kg ÷ 1000 + ore × lei/oră + cost fix) × (1 + profit%) × (1 + TVA%)), cel puțin prețul minim

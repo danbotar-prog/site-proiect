@@ -16,7 +16,7 @@ export const PricingSettings: GlobalConfig = {
       type: 'row',
       fields: [
         { name: 'filamentPerKg', type: 'number', required: true, defaultValue: 200, min: 0, label: { ro: 'Preț filament (lei/kg)', en: 'Filament price (RON/kg)' } },
-        { name: 'hourRate', type: 'number', required: true, defaultValue: 20, min: 0, label: { ro: 'Tarif imprimare (lei/oră)', en: 'Print rate (RON/hour)' } },
+        { name: 'hourRate', type: 'number', required: true, defaultValue: 10, min: 0, label: { ro: 'Tarif imprimare (lei/oră)', en: 'Print rate (RON/hour)' } },
       ],
     },
     {
@@ -30,7 +30,7 @@ export const PricingSettings: GlobalConfig = {
       type: 'row',
       fields: [
         { name: 'extraPerProduct', type: 'number', defaultValue: 0, min: 0, label: { ro: 'Cost fix pe produs (lei, fără TVA)', en: 'Fixed cost per product' }, admin: { description: { ro: 'Opțional: ambalaj, curățare, verificare.', en: 'Optional: packaging, cleaning.' } } },
-        { name: 'minPrice', type: 'number', defaultValue: 0, min: 0, label: { ro: 'Preț minim (lei, cu TVA)', en: 'Minimum price' } },
+        { name: 'minPrice', type: 'number', defaultValue: 25, min: 0, label: { ro: 'Preț minim (lei, cu TVA)', en: 'Minimum price' } },
       ],
     },
   ],

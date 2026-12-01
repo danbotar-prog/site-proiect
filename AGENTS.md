@@ -69,6 +69,9 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 
 ## 7. Jurnal sesiuni
 
+### 2026-12-01 · Sesiunea 1 (partea 13)
+- **Decizie client:** tarif imprimare **10 lei/oră** (în loc de 20) și **preț minim 25 lei**. Restul neschimbat (200 lei/kg, profit 15%, TVA 21%). Valorile sunt implicite în `src/globals/PricingSettings.ts` și se scriu la `npm run seed` dacă setările nu au fost încă salvate din admin. Prețuri: 25 … 575 lei.
+
 ### 2026-12-01 · Sesiunea 1 (partea 12)
 - **Prețuri (decizie client):** filament 200 lei/kg, imprimare 20 lei/oră, profit 15%, TVA 21%. Implementat ca setări în admin (Setări → Setări preț) + câmpul „Preț calculat automat” la produs; salvarea setărilor recalculează toate produsele. Testat. Toate cele 39 de produse au preț (9 … 983 lei).
 - Calculatorul demonstrativ de pe prima pagină folosește aceleași tarife.

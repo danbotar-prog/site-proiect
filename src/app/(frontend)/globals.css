@@ -2012,3 +2012,16 @@ p {
   border-color: rgba(111, 177, 255, 0.25);
   background: var(--blue-soft);
 }
+
+/* Bandă „site în testare” (doar cu TEST_MODE=1) */
+.test-banner {
+  position: relative;
+  z-index: 60;
+  padding: 7px var(--gutter);
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--bg);
+  background: var(--blue-glow);
+}

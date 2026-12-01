@@ -58,7 +58,7 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 ## 6. Stare curentă
 
 - **Etapa:** 2 · Back-end și catalog, în lucru (vezi `docs/PLAN.md`).
-- **Online (Railway):** https://tekton-3d-production.up.railway.app (admin: `/admin`). Fiecare push pe ramura `tekton-3d` publică automat o versiune nouă.
+- **Online (Railway), în TESTARE, cu parolă:** https://tekton-3d-production.up.railway.app (admin: `/admin`). Fiecare push pe ramura `tekton-3d` publică automat o versiune nouă.
 - **Funcționează:** pagina principală în română (`/ro`) și engleză (`/en`), design întunecat, „Cubul Tekton” 3D în hero (`src/lib/tektonScene.ts`), secțiuni de funnel.
 - **Categorii:** cele 9 categorii finale din `docs/CATALOG.md` apar pe prima pagină.
 - **Produse:** 39 de modele MakerWorld cu date complete (autor, licență, descriere RO/EN, timp, greutate). **Doar 2 se pot vinde** (Ladă pentru baterii · CC0, Triunghiul lui Penrose · CC BY) și sunt publice; celelalte 37 sunt ciorne (licență standard / exclusivă / NC). Prețuri calculate automat din Setări preț; fără poze încă.
@@ -69,6 +69,12 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **De la client:** date firmă (CUI, adresă, telefon, email), localitatea atelierului, imprimantele folosite, primele produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
 
 ## 7. Jurnal sesiuni
+
+### 2026-12-01 · Sesiunea 1 (partea 17)
+- **Decizie client: site-ul e în TESTARE.** Modelele MakerWorld (cu poze și date preluate) sunt doar conținut de test, ca să se vadă și să se testeze site-ul; vor fi înlocuite cu modele proprii / licențiate înainte de lansare. Site-ul nu vinde și nu e public.
+- Implementat **modul test**: `TEST_MODE=1` permite publicarea modelelor preluate (cu autorul original menționat pe pagină) și afișează banda „Site în testare”; `src/seed/test-publish.ts` le publică o singură dată (marcaj `.test-published` pe volum).
+- **Site protejat cu parolă** (`src/proxy.ts`, HTTP Basic): variabilele `SITE_USER` / `SITE_PASSWORD` pe Railway. `/health` rămâne liber (verificarea Railway).
+- **Lansare (checklist):** scoate `TEST_MODE` și `SITE_PASSWORD` de pe Railway, rulează `npm run launch:unpublish` (trece în ciornă tot ce nu se poate vinde), înlocuiește pozele preluate, activează indexarea.
 
 ### 2026-12-01 · Sesiunea 1 (partea 16)
 - Clientul și-a creat contul de administrator pe site-ul live. (Și-a scris parola în chat; i s-a cerut s-o schimbe. Parolele nu se notează nicăieri.)

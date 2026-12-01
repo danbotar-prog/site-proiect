@@ -204,7 +204,8 @@ export const Products: CollectionConfig = {
         const own = !src.type || src.type === 'tekton' || data.redesign === 'done';
         const sellable = COMMERCIAL_LICENSES.includes(src.license) || src.commercialLicense === true;
         data.licenseStatus = own ? 'own' : sellable ? 'ok' : data.redesign === 'todo' || data.redesign === 'wip' ? 'redesign' : 'missing';
-        if (data._status === 'published' && !own) {
+        // În modul test (TEST_MODE=1, site protejat cu parolă) se pot publica și modelele preluate, ca exemple.
+        if (data._status === 'published' && !own && process.env.TEST_MODE !== '1') {
           const allowed = COMMERCIAL_LICENSES.includes(src.license) || src.commercialLicense === true;
           if (!allowed) {
             throw new APIError(

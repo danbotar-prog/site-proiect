@@ -179,6 +179,7 @@ export const en: Dictionary = {
     source: 'View the original model',
     related: 'From the same category',
   },
+  testBanner: 'Site in testing · products and images are examples from their original authors and will be replaced',
   footer: {
     tagline: 'Build. Shape. Create.',
     about: '3D printed plastic parts and objects, made in our workshop.',

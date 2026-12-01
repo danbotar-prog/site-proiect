@@ -179,6 +179,7 @@ export const ro = {
     source: 'Vezi modelul original',
     related: 'Din aceeași categorie',
   },
+  testBanner: 'Site în testare · produsele și imaginile sunt exemple preluate de la autorii lor și vor fi înlocuite',
   footer: {
     tagline: 'Build. Shape. Create.',
     about: 'Piese și obiecte imprimate 3D din plastic, produse în atelierul nostru.',

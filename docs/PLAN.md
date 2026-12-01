@@ -84,6 +84,7 @@ Ordinea etapelor e gândită astfel încât fiecare să se sprijine pe cea anter
 - [ ] Copii de siguranță automate pentru bază de date și media
 - [ ] Monitorizare erori și disponibilitate
 - [ ] Testare completă (telefon, desktop, plăți de test)
+- [ ] Ieșire din modul test: scoate `TEST_MODE` și `SITE_PASSWORD` de pe Railway, rulează `npm run launch:unpublish`, înlocuiește pozele preluate de pe MakerWorld
 - [ ] Indexare activă, sitemap, Google Search Console, Google Business Profile
 - [ ] Lansare
 

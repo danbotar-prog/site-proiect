@@ -15,7 +15,8 @@
     "seed:makerworld-data": "payload run src/seed/makerworld-data.ts",
     "migrate": "payload migrate",
     "bootstrap": "payload run src/seed/bootstrap.ts",
-    "start:railway": "payload migrate && payload run src/seed/bootstrap.ts && next start"
+    "start:railway": "payload migrate && payload run src/seed/bootstrap.ts && payload run src/seed/test-publish.ts && next start",
+    "launch:unpublish": "payload run src/seed/launch-unpublish.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "^3.94.2",

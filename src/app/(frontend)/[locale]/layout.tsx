@@ -50,6 +50,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${inter.variable} ${grotesk.variable}`}>
       <body>
+        {process.env.TEST_MODE === '1' && <div className="test-banner">{dict.testBanner}</div>}
         <Header dict={dict} locale={locale} />
         <main id="continut">{children}</main>
         <Footer dict={dict} locale={locale} />

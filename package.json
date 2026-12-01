@@ -11,7 +11,8 @@
     "generate:importmap": "payload generate:importmap",
     "generate:types": "payload generate:types",
     "seed": "payload run src/seed/run.ts",
-    "seed:makerworld": "payload run src/seed/makerworld.ts"
+    "seed:makerworld": "payload run src/seed/makerworld.ts",
+    "seed:makerworld-data": "payload run src/seed/makerworld-data.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "^3.94.2",

@@ -26,6 +26,7 @@ Fluxul principal (funnel): vizitator → **Catalog piese** / **Calculator de pre
 | `docs/ARHITECTURA.md` | Stiva tehnică, structura codului, modelul de date, calculatorul de preț |
 | `docs/CATALOG.md` | Categoriile și subcategoriile catalogului, regulile pentru produse |
 | `docs/MAKERWORLD-LISTA.md` | Lista de completat cu cele mai populare 10 modele MakerWorld pe categorie |
+| `docs/PROMPT-CLAUDE-CHROME.md` | Promptul pentru extensia Claude in Chrome care extrage datele modelelor |
 
 ## 4. Reguli de lucru
 
@@ -48,6 +49,7 @@ npm run build      # build de producție (verificare obligatorie înainte de com
 npm run start      # rulează build-ul de producție
 npm run seed       # încarcă / actualizează categoriile din docs/CATALOG.md în baza de date
 npm run seed:makerworld  # importă modelele din src/seed/makerworld-start.json (PUBLISH=1 le și publică)
+npm run seed:makerworld-data  # completează autor, licență, descriere etc. din src/seed/makerworld-data.json
 ```
 
 Prima pornire locală: copiază `.env.example` în `.env`, completează `PAYLOAD_SECRET`, rulează `npm run seed`,
@@ -66,6 +68,12 @@ pornește site-ul și creează primul cont de administrator la http://localhost:
 - **De la client:** date firmă (CUI, adresă, telefon, email), localitatea atelierului, imprimantele folosite, primele produse, poze și clipuri proprii, prețurile materialelor și tariful pe oră al imprimantelor.
 
 ## 7. Jurnal sesiuni
+
+### 2026-12-01 · Sesiunea 1 (partea 9)
+- **Import poze** în admin (`/admin/import-poze`, link în meniu): lista produselor preluate, cu linkul spre model și o zonă în care se trag pozele (`src/components/admin/`).
+- **Potrivire automată după nume**: o poză încărcată în „Poze și clipuri” al cărei nume începe cu numărul modelului (`3328998.jpg`, `3328998-2.jpg`) se atașează singură produsului (hook în `src/collections/Media.ts`). Testat.
+- **Celelalte date** (autor, licență, descriere, timp, greutate, dimensiuni, aprecieri, descărcări): Claude nu le poate citi (MakerWorld blochează accesul). Le extrage clientul cu extensia Claude in Chrome, cu promptul din `docs/PROMPT-CLAUDE-CHROME.md`; JSON-ul primit se salvează în `src/seed/makerworld-data.json` și se importă cu `npm run seed:makerworld-data` (descrierile în română le scrie owner-ul în câmpul `descriptionRo`). Un model cu licență care nu permite vânzarea trece automat în ciornă. Testat.
+- `makerworld-start.json` are acum și `featured: true` pentru cele 4 produse recomandate.
 
 ### 2026-12-01 · Sesiunea 1 (partea 8)
 - Clientul: globul Death Star scos; „toate sunt free, am făcut filtru”. În istoricul lui apare filtrul MakerWorld `licenses=CC0`, deci modelele sunt marcate **CC0, declarat de client** (notă la fiecare produs; de confirmat înainte de lansare).

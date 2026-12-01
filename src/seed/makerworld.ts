@@ -14,7 +14,7 @@ import { getPayload } from 'payload';
 import { fileURLToPath } from 'url';
 import { parseModelLink } from '../lib/modelLinks';
 
-type Entry = { url: string; ro: string; en: string; note?: string; license?: string };
+type Entry = { url: string; ro: string; en: string; note?: string; license?: string; featured?: boolean };
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = JSON.parse(fs.readFileSync(path.join(dirname, 'makerworld-start.json'), 'utf8')) as Record<string, Entry[] | string>;
@@ -52,7 +52,7 @@ for (const [slug, entries] of Object.entries(data)) {
         id: old.id,
         draft: !publish,
         locale: 'ro',
-        data: { _status: status, source: { ...old.source, author: old.source?.author || AUTHOR, license, licenseNotes } } as never,
+        data: { _status: status, featured: Boolean(e.featured), source: { ...old.source, author: old.source?.author || AUTHOR, license, licenseNotes } } as never,
       });
       skipped++;
       continue;
@@ -65,6 +65,7 @@ for (const [slug, entries] of Object.entries(data)) {
         title: e.ro,
         slug: parsed.slug,
         category: cat.docs[0].id,
+        featured: Boolean(e.featured),
         _status: status,
         source: { type: 'makerworld', url: parsed.url, license, commercialLicense: false, licenseNotes, author: AUTHOR },
       } as never,

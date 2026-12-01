@@ -26,6 +26,12 @@ export default buildConfig({
     theme: 'dark',
     meta: { titleSuffix: ' · Tekton 3D Admin' },
     importMap: { baseDir: path.resolve(dirname) },
+    components: {
+      afterNavLinks: ['/components/admin/PhotoImportNavLink#PhotoImportNavLink'],
+      views: {
+        importPoze: { Component: '/components/admin/PhotoImportView#PhotoImportView', path: '/import-poze' },
+      },
+    },
   },
   collections: [Products, ModelImports, Categories, Media, Models3D, Users],
   editor: lexicalEditor(),
